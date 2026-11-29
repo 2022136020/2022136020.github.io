@@ -16,8 +16,8 @@
   document.querySelectorAll('.viewer').forEach(function (v) {
     var shots = JSON.parse(v.getAttribute('data-shots'));
     v.innerHTML = '<div class="stage"><img class="layer on" alt=""><img class="layer" alt="">' +
-      '<button type="button" class="arrow prev" aria-label="이전 이미지">&#8249;</button>' +
-      '<button type="button" class="arrow next" aria-label="다음 이미지">&#8250;</button></div>' +
+      '<button type="button" class="arrow prev" aria-label="이전 이미지"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+      '<button type="button" class="arrow next" aria-label="다음 이미지"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>' +
       '<p class="cap"></p><div class="thumbs"></div>';
     var stage = v.querySelector('.stage'), layers = stage.querySelectorAll('.layer'), cap = v.querySelector('.cap'), th = v.querySelector('.thumbs');
     var cur = 0, timer = null, paused = false, front = 0, first = true;
@@ -63,6 +63,16 @@
   // 프로젝트 안 탭
   document.querySelectorAll('.story').forEach(function (st) {
     var tabs = st.querySelector('.tabs'), panels = st.querySelectorAll('.panel');
+    // 소제목(h3)마다 내용과 묶어서, 남는 공간을 묶음 사이에 고르게 나눔
+    panels.forEach(function (p) {
+      if (!p.querySelector(':scope > h3')) return;
+      var kids = Array.prototype.slice.call(p.children), grp = null;
+      kids.forEach(function (k) {
+        if (k.tagName === 'H3' || !grp) { grp = document.createElement('section'); grp.className = 'grp'; p.insertBefore(grp, k); }
+        grp.appendChild(k);
+      });
+      p.classList.add('grouped');
+    });
     panels.forEach(function (p, i) {
       var b = document.createElement('button'); b.type = 'button'; b.textContent = p.getAttribute('data-tab');
       b.onclick = function () {
@@ -74,12 +84,13 @@
     });
   });
 
-  // 설명 박스 최소 높이를 옆 이미지 박스 높이에 맞춤 (두 칸으로 나란히 있을 때만)
+  // 설명 박스 높이를 옆 이미지 박스 높이에 맞춤 (두 칸으로 나란히 있을 때만)
   document.querySelectorAll('.split').forEach(function (sp) {
     var viewer = sp.querySelector('.viewer'), story = sp.querySelector('.story');
     function fit() {
       var side = getComputedStyle(sp).gridTemplateColumns.split(' ').length > 1;
-      story.style.minHeight = side && viewer.offsetHeight ? viewer.offsetHeight + 'px' : '';
+      // 나란히 있을 때는 설명 박스 높이를 이미지 박스와 같게 고정하고, 넘치는 내용은 박스 안에서 스크롤
+      story.style.height = side && viewer.offsetHeight ? viewer.offsetHeight + 'px' : '';
     }
     if (window.ResizeObserver) new ResizeObserver(fit).observe(viewer);
     window.addEventListener('resize', fit);

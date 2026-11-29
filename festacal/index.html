@@ -32,120 +32,124 @@
     <div>
       <span class="kind">캡스톤 디자인 · 팀장</span>
       <h1>FestaCal<small>페스타콜</small></h1>
-      <p>전국 축제·공연·전시를 한 곳에서 찾고, 비 예보와 내 위치 기준 추천으로 놓치지 않게 챙기는 반응형 웹 서비스</p>
+      <p>전국 축제·공연·전시 정보를 한곳에서 검색하고, 기상청 예보를 바탕으로 우천 경고를 제공하는 반응형 웹 서비스</p>
     </div>
     <dl class="facts">
-      <div><dt>기간</dt><dd>2026.09 – 10 · 11월 보완</dd></div>
-      <div><dt>팀</dt><dd>3인 (팀장)</dd></div>
-      <div><dt>맡은 일</dt><dd>기획 · 풀스택 · 문서</dd></div>
+      <div><dt>기간</dt><dd>2026.09 – 10 · 11월 개선</dd></div>
+      <div><dt>팀</dt><dd>3인 팀 · 팀장</dd></div>
+      <div><dt>담당</dt><dd>기획 · 개발 · 문서화</dd></div>
       <div><dt>코드</dt><dd>비공개 · 요청 시 공유</dd></div>
     </dl>
   </div>
 
   <div class="split">
     <div class="t viewer" data-shots='[
-      ["../assets/festacal/01-home.png","홈. 날씨 위젯과 지역·카테고리 필터"],
-      ["../assets/festacal/02-map.png","지도 탐색. 카카오맵 클러스터, 거리순/관련도순"],
-      ["../assets/festacal/03-detail.png","축제 상세. 캘린더 담기, 위치 지도, 리뷰"],
-      ["../assets/festacal/05-mypage.png","마이페이지"],
-      ["../assets/festacal/04-mobile.png","모바일 홈"]]'>
+      ["../assets/festacal/06-tour-home.png","첫 방문 안내. 처음 들어오면 주요 기능을 차례로 짚어 주는 가이드 투어"],
+      ["../assets/festacal/01-home.png","홈. 날씨 위젯, 지역·카테고리 필터, 행사 목록"],
+      ["../assets/festacal/10-filter.png","필터. 지역(시·군·구), 카테고리, 진행 날짜 선택"],
+      ["../assets/festacal/09-weather.png","2주 날씨. 홈 날씨 위젯을 누르면 표시"],
+      ["../assets/festacal/02-map.png","지도 탐색. 카카오맵 클러스터, 거리순·관련도순 정렬"],
+      ["../assets/festacal/07-tour-map.png","지도 화면 첫 방문 안내"],
+      ["../assets/festacal/03-detail.png","행사 상세. 캘린더 담기, 공유, 소개"],
+      ["../assets/festacal/08-tour-detail.png","상세 화면 첫 방문 안내"],
+      ["../assets/festacal/11-calendar.png","마이 캘린더. 담은 행사와 진행 상태"],
+      ["../assets/festacal/05-mypage.png","마이페이지. 담은 축제, 앱 설정, 건의하기"]]'>
     </div>
 
     <div class="t story">
       <div class="tabs"></div>
 
       <div class="panel" data-tab="개요">
-        <h3>왜 만들었나</h3>
+        <h3>기획 배경</h3>
         <ul>
-          <li>축제 정보가 지자체, 기관마다 따로 있어서 한 번에 비교하기 어렵습니다.</li>
-          <li>야외 축제가 비 때문에 취소돼도 미리 알기 어려워 헛걸음하게 됩니다.</li>
-          <li>가고 싶은 축제를 날짜에 맞춰 챙겨 두기가 불편합니다.</li>
+          <li>축제 정보가 지자체와 기관별로 나뉘어 있어 비교하기 어렵습니다.</li>
+          <li>야외 행사가 비로 취소되거나 연기되어도 미리 알기 어렵습니다.</li>
+          <li>관심 있는 행사를 일정에 맞춰 관리할 방법이 필요했습니다.</li>
         </ul>
-        <h3>그래서</h3>
+        <h3>해결 방향</h3>
         <ul>
-          <li>TourAPI와 KCISA 공연·전시 정보를 모아 한 곳에서 검색</li>
-          <li>기상청 단기예보로 실외 행사에 비 소식이 있으면 경고하고 실내 행사를 추천</li>
-          <li>캘린더에 담으면 D-DAY와 진행 상태를 알아서 계산</li>
+          <li>TourAPI와 KCISA 공연·전시 데이터를 수집해 통합 검색 제공</li>
+          <li>기상청 단기예보로 실외 행사의 우천 가능성을 판단해 경고</li>
+          <li>캘린더에 저장한 행사의 D-DAY와 진행 상태를 자동 계산</li>
         </ul>
-        <h3>내가 한 일</h3>
-        <p>팀장이라 기획서, 계획서, 스토리보드와 일정 관리를 맡았고 백엔드와 프론트 개발도 같이 했습니다. 수업이 끝난 뒤 11월에는 혼자 로그인 방식을 바꾸고 우천 경고를 다시 고쳤습니다.</p>
+        <h3>담당 업무</h3>
+        <p>팀장으로서 기획서, 계획서, 스토리보드 작성과 일정 관리를 맡았고 개발에도 참여했습니다. 수업이 끝난 뒤 11월에는 인증 방식 변경과 우천 경고 로직 수정을 개인적으로 진행했습니다.</p>
       </div>
 
       <div class="panel" data-tab="기능">
         <dl class="rows">
-          <dt>검색 · 필터</dt><dd>지역·카테고리 복수 선택, 날짜 지정, 필터 초기화</dd>
-          <dt>지도</dt><dd>카카오맵, 내 위치 기준 거리순/관련도순, 카테고리별 마커 색</dd>
-          <dt>날씨</dt><dd>홈 날씨 위젯, 상세·캘린더 우천 경고, 실내 대체 추천</dd>
-          <dt>캘린더</dt><dd>축제 담기, D-DAY, 종료일 기준 진행 상태</dd>
-          <dt>계정</dt><dd>이메일 + 비밀번호, 30일 토큰, 회원 탈퇴</dd>
-          <dt>리뷰 · 알림</dt><dd>축제 리뷰, 알림, 건의사항</dd>
-          <dt>첫 방문 안내</dt><dd>홈·지도·상세 화면 가이드 투어</dd>
-          <dt>관리자</dt><dd>축제 정보 수정, 사용자 관리, API 데이터 동기화</dd>
+          <dt>검색 · 필터</dt><dd>지역·카테고리 복수 선택, 날짜 지정 조회</dd>
+          <dt>지도</dt><dd>카카오맵 연동, 현재 위치 기준 거리순·관련도순 정렬</dd>
+          <dt>날씨</dt><dd>날씨 위젯, 상세 화면과 캘린더의 우천 경고, 실내 행사 추천</dd>
+          <dt>캘린더</dt><dd>행사 저장, D-DAY, 종료일 기준 진행 상태 판정</dd>
+          <dt>회원</dt><dd>이메일·비밀번호 로그인, 토큰 인증, 회원 탈퇴</dd>
+          <dt>리뷰 · 알림</dt><dd>행사 리뷰, 알림, 건의사항</dd>
+          <dt>관리자</dt><dd>행사 정보 수정, 회원 관리, 외부 API 데이터 동기화</dd>
         </dl>
       </div>
 
       <div class="panel" data-tab="기술·구조">
         <dl class="rows">
-          <dt>Frontend</dt><dd>React 19, Vite, React Router, axios</dd>
           <dt>Backend</dt><dd>Java 21, Spring Boot 3, Spring Data JPA, BCrypt</dd>
-          <dt>Data</dt><dd>MySQL 8(개발), PostgreSQL(배포)</dd>
+          <dt>Frontend</dt><dd>React 19, Vite, React Router, axios</dd>
+          <dt>Data</dt><dd>MySQL 8 (개발), PostgreSQL (배포)</dd>
           <dt>Open API</dt><dd>TourAPI, 기상청 단기예보, KCISA, 카카오맵</dd>
-          <dt>DevOps</dt><dd>Docker, Render (<code>render.yaml</code> 하나로 DB·백엔드·프론트 배포)</dd>
-          <dt>Test</dt><dd>JUnit 78개, ESLint 경고 0, Playwright 화면 점검</dd>
+          <dt>DevOps</dt><dd>Docker, Render (<code>render.yaml</code>로 DB·백엔드·프론트엔드 배포)</dd>
+          <dt>Test</dt><dd>JUnit 테스트 78개, ESLint 경고 0건, Playwright 화면 점검</dd>
         </dl>
         <h3>구조</h3>
 <div class="arch">[React] ── REST + Bearer 토큰 ──▶ [Spring Boot]
-                                 ├ 축제 수집 ─▶ TourAPI · KCISA
+                                 ├ 행사 수집 ─▶ TourAPI · KCISA
                                  ├ 날씨 ─────▶ 기상청 단기예보
-                                 ├ 인증 (BCrypt, 토큰은 해시로 저장)
+                                 ├ 인증 (BCrypt, 토큰 해시 저장)
                                  └ JPA ─▶ MySQL / PostgreSQL</div>
-        <p>공공 API는 호출 제한이 있어서 <code>@Scheduled</code>로 주기적으로 받아 DB에 저장해 두고 씁니다.</p>
-        <h3>우천 경고 기준</h3>
-        <p>실외 축제이고, 행사 기간과 예보 범위(오늘~모레)가 겹치는 날 중 하루라도 강수확률이 60% 이상이면 경고합니다. 겹치는 날이 없으면 기상청을 아예 부르지 않습니다.</p>
-        <h3>로그인 바꾼 이유</h3>
-        <p>처음엔 이메일만으로 로그인돼서 탈퇴나 설정 변경을 누가 했는지 확인할 수 없었습니다. BCrypt 비밀번호와 30일 토큰으로 바꾸고, userId를 요청으로 받던 12곳을 전부 토큰으로 본인 확인하도록 고쳤습니다.</p>
-        <h3>그 밖에</h3>
+        <p>공공 API는 호출 횟수 제한이 있어 <code>@Scheduled</code>로 주기적으로 수집해 DB에 저장한 뒤 제공합니다.</p>
+        <h3>우천 경고 판단 기준</h3>
+        <p>실외 행사 중 행사 기간과 예보 기간(오늘~모레)이 겹치는 날의 강수확률이 60% 이상이면 경고합니다. 겹치는 날이 없으면 기상청 API를 호출하지 않습니다.</p>
+        <h3>인증 방식 변경</h3>
+        <p>초기에는 이메일만으로 로그인할 수 있어 요청한 사용자를 확인할 수 없었습니다. BCrypt로 암호화한 비밀번호와 30일 만료 토큰 방식으로 변경하고, 요청 파라미터로 userId를 받던 API 12곳을 모두 토큰으로 사용자를 확인하도록 수정했습니다.</p>
+        <h3>기타</h3>
         <ul>
-          <li>늦게 온 예전 응답이 최신 결과를 덮어쓰지 않게 공용 훅(<code>useFetch</code>, <code>usePage</code>)으로 정리</li>
-          <li>Haversine 공식으로 내 위치와의 거리 계산</li>
+          <li>Haversine 공식으로 현재 위치와 행사 사이의 거리 계산</li>
+          <li>이전 요청의 응답이 최신 결과를 덮어쓰지 않도록 공통 훅(<code>useFetch</code>, <code>usePage</code>)으로 정리</li>
         </ul>
       </div>
 
       <div class="panel" data-tab="문제 해결">
-        <details open><summary>캘린더 우천 경고가 한 번도 안 뜸<span class="who">11월</span></summary><div class="body">
-          <p><b>원인</b>캘린더 응답이 우천 여부를 항상 false로 보내고 있었고, 판단도 시작일만 봐서 이미 진행 중인 축제는 경고가 안 뜸. 실외 축제는 대부분 몇 달씩 진행되는 거라 사실상 아무 데서도 안 뜨고 있었음</p>
-          <p><b>해결</b>행사 기간과 예보 범위가 겹치는지로 다시 짜고 테스트 6개 추가. 진행 중인 실외 축제 4건을 캘린더에 담아 보고, 기상청 API를 직접 조회해 실제로 비 예보(강수확률 60%)인지 맞춰 봄</p>
+        <details open><summary>캘린더 우천 경고가 표시되지 않음<span class="who">11월</span></summary><div class="body">
+          <p><b>원인</b>캘린더 API가 우천 여부를 항상 false로 반환했고, 판단 기준이 시작일이어서 이미 진행 중인 행사는 경고 대상에서 빠짐. 실외 행사 대부분이 장기간 진행되어 경고가 사실상 동작하지 않음</p>
+          <p><b>해결</b>행사 기간과 예보 기간이 겹치는지를 기준으로 로직을 변경하고 테스트 6개를 추가했습니다. 진행 중인 실외 행사 4건으로 확인한 뒤, 기상청 API 응답과 직접 대조해 실제 비 예보(강수확률 60%)임을 검증했습니다.</p>
         </div></details>
-        <details><summary>배포하니 우천 경고가 아예 동작 안 함</summary><div class="body">
-          <p><b>원인</b>이미 인코딩된 기상청 키를 <code>RestTemplate</code>이 한 번 더 인코딩해서 403</p>
-          <p><b>해결</b>완성된 <code>URI</code> 객체로 넘김</p>
+        <details><summary>배포 환경에서 우천 경고가 동작하지 않음</summary><div class="body">
+          <p><b>원인</b>이미 인코딩된 기상청 API 키를 <code>RestTemplate</code>이 다시 인코딩해 403 발생</p>
+          <p><b>해결</b>완성된 <code>URI</code> 객체를 전달해 재인코딩 방지</p>
         </div></details>
-        <details><summary>내 PC에서만 <code>mvnw spring-boot:run</code> 실패<span class="who">11월</span></summary><div class="body">
-          <p><b>원인</b>플러그인이 클래스패스 파일을 UTF-8로 쓰는데 윈도우 Java는 MS949로 읽어서, 한글이 들어간 사용자 폴더 경로가 깨짐. 플러그인 코드를 직접 열어 보고 알아냄</p>
-          <p><b>해결</b>이 문제가 고쳐진 플러그인 버전(3.3.6)만 지정</p>
+        <details><summary>한글 사용자 경로에서 <code>mvnw spring-boot:run</code> 실패<span class="who">11월</span></summary><div class="body">
+          <p><b>원인</b>플러그인은 클래스패스 인자 파일을 UTF-8로 작성하지만 Windows의 Java는 MS949로 읽어 한글 경로가 깨짐. 플러그인 바이트코드를 확인해 원인을 확정</p>
+          <p><b>해결</b>해당 문제가 수정된 플러그인 버전(3.3.6)을 지정</p>
         </div></details>
-        <details><summary>배포에서만 설정 저장, 알림 읽음이 안 됨</summary><div class="body">
-          <p><b>원인</b>CORS 허용 메서드에 <code>PATCH</code>가 빠져 있었음. 로컬은 Vite 프록시를 거쳐서 문제가 안 보였음</p>
-          <p><b>해결</b>추가하고 회귀 테스트 작성</p>
+        <details><summary>배포 환경에서 설정 저장과 알림 읽음 처리 실패</summary><div class="body">
+          <p><b>원인</b>CORS 허용 메서드에 <code>PATCH</code> 누락. 로컬에서는 Vite 프록시를 거쳐 드러나지 않음</p>
+          <p><b>해결</b>허용 메서드를 추가하고 회귀 테스트 작성</p>
         </div></details>
-        <details><summary>필터 추가했더니 서버가 안 뜸</summary><div class="body">
-          <p><b>원인</b>HQL <code>is empty</code>를 바인드 파라미터에 쓸 수 없음</p>
-          <p><b>해결</b>비어 있는지 여부를 서비스에서 미리 계산해서 boolean으로 넘김</p>
+        <details><summary>다중 선택 필터 추가 후 서버 기동 실패</summary><div class="body">
+          <p><b>원인</b>HQL의 <code>is empty</code>를 바인드 파라미터에 사용할 수 없음</p>
+          <p><b>해결</b>목록이 비었는지 서비스 계층에서 미리 판단해 boolean으로 전달</p>
         </div></details>
-        <details><summary>권한 확인이 빠진 API</summary><div class="body">
-          <p><b>원인</b>관리자 동기화 API에 권한 확인이 없었고, 관리자 계정을 만들 수 있는 안 쓰는 API가 열려 있었음</p>
-          <p><b>해결</b>권한 확인 추가, 안 쓰는 API 삭제, 이후 토큰 인증으로 통일</p>
+        <details><summary>권한 검사가 누락된 API</summary><div class="body">
+          <p><b>원인</b>관리자 동기화 API에 권한 검사가 없고, 관리자 계정을 생성할 수 있는 미사용 API가 노출됨</p>
+          <p><b>해결</b>권한 검사를 추가하고 미사용 API를 삭제한 뒤, 토큰 인증으로 통합</p>
         </div></details>
       </div>
 
       <div class="panel" data-tab="회고">
-        <h3>아직 못 한 것</h3>
+        <h3>남은 과제</h3>
         <ul>
-          <li>기상청 단기예보라 오늘~모레까지만 판단하고, 경고는 화면 배너라 푸시 알림은 아닙니다.</li>
-          <li>비밀번호 변경·찾기가 없습니다.</li>
-          <li>Render 무료 DB가 30일 뒤 만료돼서, 상시 데모를 하려면 DB를 다시 만들거나 유료로 바꿔야 합니다.</li>
+          <li>기상청 단기예보 특성상 오늘부터 모레까지만 판단할 수 있으며, 경고는 화면 배너로만 표시됩니다.</li>
+          <li>비밀번호 변경·찾기 기능이 없습니다.</li>
+          <li>Render 무료 DB는 30일 후 만료되어, 상시 시연을 위해서는 DB 재생성이나 유료 전환이 필요합니다.</li>
         </ul>
-        <div class="note">로컬에서는 잘 되다가 배포하면 안 되는 문제(CORS, 키 이중 인코딩)를 여러 번 겪었습니다. 우천 경고는 화면만 있고 실제로는 한 번도 안 뜨고 있었는데 한참 뒤에야 알았습니다. 그 뒤로는 고치고 나서 실제 데이터로 한 번 더 확인합니다.</div>
+        <div class="note">로컬에서는 정상이었지만 배포 환경에서만 발생하는 문제(CORS, API 키 이중 인코딩)를 여러 번 겪었습니다. 또한 우천 경고는 화면만 구현되어 있고 실제로는 동작하지 않는 상태였는데, 이를 뒤늦게 발견했습니다. 이후로는 기능을 수정한 뒤 실제 데이터로 결과를 다시 확인하고 있습니다.</div>
       </div>
     </div>
   </div>
