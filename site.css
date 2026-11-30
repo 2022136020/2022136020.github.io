@@ -221,3 +221,7 @@ dialog img { max-width: 94vw; max-height: 92vh; border-radius: 10px; cursor: zoo
 .about dd a:hover { border-color: currentColor; }
 @media (max-width: 1000px) { .about dl { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 520px) { .about dl { grid-template-columns: 1fr; } }
+
+.about .intro-text { max-width: 860px; margin: 0 0 22px; }
+.about .intro-text p { margin: 0 0 8px; color: var(--ink-2); line-height: 1.75; }
+.about .intro-text p:last-child { margin-bottom: 0; }
