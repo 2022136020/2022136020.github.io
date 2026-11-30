@@ -97,7 +97,7 @@
     fit();
   });
 
-  // 메인 배너: 열을 번갈아 한 칸씩 움직이고, 멈춘 뒤 가운데 온 한 장을 확대
+  // 메인 배너: 열을 번갈아 골라, 그 줄이 앞으로 튀어나온 채로 한 칸 슬라이드하고 다시 들어감
   var wall = document.querySelector('.wall');
   if (wall && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var hero = wall.closest('.hero'), cols = Array.prototype.slice.call(wall.querySelectorAll('.wcol'));
@@ -110,29 +110,23 @@
       c.style.transform = 'translateY(' + (-st[i].s * unit(c)) + 'px)';
       if (!anim) { void c.offsetHeight; c.style.transition = ''; }
     }
-    function focus(c) {
-      var hr = hero.getBoundingClientRect(), mid = hr.top + hr.height / 2, best = null, d = 1e9;
-      Array.prototype.forEach.call(c.children, function (im) { var r = im.getBoundingClientRect(), x = Math.abs(r.top + r.height / 2 - mid); if (x < d) { d = x; best = im; } });
-      if (best) best.classList.add('focus');
-    }
-    function clear() { wall.querySelectorAll('.focus').forEach(function (x) { x.classList.remove('focus'); }); cols.forEach(function (c) { c.classList.remove('lift'); }); }
     function tick() {
       if (hover || document.hidden) return;
       var i = k++ % cols.length, c = cols[i], t = st[i];
-      clear();
-      t.s += t.dir; place(c, i, true);
+      c.classList.add('active');                                   // 1) 줄이 앞으로 나옴
+      setTimeout(function () { t.s += t.dir; place(c, i, true); }, 380);   // 2) 나온 채로 한 칸 이동
       setTimeout(function () {
+        c.classList.remove('active');                              // 3) 제자리로 들어감
         // 복제해 둔 절반 끝에 닿으면 같은 모양인 처음 위치로 순간 이동
         if (t.s >= t.n || t.s <= 0) { t.s = t.s >= t.n ? 0 : t.n; place(c, i, false); }
-        c.classList.add('lift'); focus(c);
-      }, 1150);
+      }, 1550);
     }
     cols.forEach(function (c, i) { place(c, i, false); });
     hero.addEventListener('mouseenter', function () { hover = true; });
     hero.addEventListener('mouseleave', function () { hover = false; });
     window.addEventListener('resize', function () { cols.forEach(function (c, i) { place(c, i, false); }); });
-    setTimeout(function () { cols[0].classList.add('lift'); focus(cols[0]); }, 500);
-    setInterval(tick, 2800);
+    setTimeout(tick, 600);
+    setInterval(tick, 2600);
   }
 
   // 현재 페이지 메뉴 표시

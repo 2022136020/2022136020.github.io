@@ -203,11 +203,12 @@ dialog img { max-width: 94vw; max-height: 92vh; border-radius: 10px; cursor: zoo
 .repo:hover { border-color: var(--pc); }
 .repo .go { font-size: 14px; font-weight: 700; color: var(--pc); }
 
-/* 메인 배너: 한 칸씩 이동하고 멈춘 자리의 한 장을 확대 */
-.wall.step .wcol { animation: none; transition: transform 1.1s cubic-bezier(.65, 0, .35, 1); position: relative; }
-.wall.step .wcol.lift { z-index: 2; }
-.wall.step .wcol img { transition: transform .8s cubic-bezier(.2, .7, .2, 1), filter .8s, box-shadow .8s; filter: brightness(.6) saturate(.8); }
-.wall.step .wcol img.focus { position: relative; z-index: 2; transform: scale(1.16); filter: none; box-shadow: 0 24px 60px rgba(0, 0, 0, .65), 0 0 0 2px rgba(185, 166, 255, .6); }
+/* 메인 배너: 한 줄씩 앞으로 튀어나와 한 칸 슬라이드한 뒤 제자리로 */
+.wall.step .wcol { animation: none; position: relative; transform-origin: center;
+  transition: transform 1.1s cubic-bezier(.65, 0, .35, 1), scale .45s cubic-bezier(.2, .7, .2, 1), filter .45s; filter: brightness(.62) saturate(.85); }
+.wall.step .wcol.active { z-index: 2; scale: 1.1; filter: none; }
+.wall.step .wcol.active img { box-shadow: 0 26px 60px rgba(0, 0, 0, .7), 0 0 0 1.5px rgba(185, 166, 255, .55); }
+.wall.step .wcol img { transition: box-shadow .45s; }
 
 /* 메인 인적 사항 */
 .about dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 0; }
