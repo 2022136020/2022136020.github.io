@@ -3,121 +3,880 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>주성현 · Portfolio</title>
-<meta name="description" content="Java 백엔드 개발자 주성현의 포트폴리오. MetaGameFinder, FestaCal">
-<meta property="og:title" content="주성현 · Portfolio">
-<meta property="og:description" content="Java 백엔드 개발자 주성현의 포트폴리오. MetaGameFinder, FestaCal">
+<title>주성현 · 백엔드 개발자 포트폴리오</title>
+<meta name="description" content="외부 API 데이터를 저장하고 가공해 서비스로 연결하는 신입 백엔드 개발자 주성현의 포트폴리오">
+<meta property="og:title" content="주성현 · 백엔드 개발자 포트폴리오">
 <meta property="og:image" content="assets/metagamefinder/01-home.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap">
+<style>
+:root {
+  --bg: #07080c; --bg-2: #0d0f15; --bg-3: #12151d; --ink: #eef0f5; --ink-2: #b4bac6; --ink-3: #6f7685;
+  --line: rgba(255,255,255,.08); --line-2: rgba(255,255,255,.15);
+  --mgf: #8b6bff; --fc: #2bd1b2; --ok: #4ade80; --warn: #fbbf24; --err: #fb7185; --info: #60a5fa;
+  --kw: #c792ea; --str: #c3e88d; --com: #5c6578; --num: #f78c6c; --typ: #82aaff;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Pretendard Variable", Pretendard, system-ui, sans-serif; line-height: 1.65; word-break: keep-all; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+.wrap { width: min(1200px, 100% - 32px); margin: 0 auto; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; color: var(--ink-3); text-transform: uppercase; margin: 0; }
+.eyebrow b { color: var(--ink); font-weight: 600; }
+
+/* 상단 */
+.top { position: sticky; top: 0; z-index: 40; background: rgba(7,8,12,.78); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; }
+.top .me { font-weight: 800; text-decoration: none; letter-spacing: -.02em; }
+.top nav { display: flex; gap: 4px; }
+.top nav a { font-family: var(--mono); font-size: 12.5px; text-decoration: none; color: var(--ink-2); padding: 7px 12px; border-radius: 8px; }
+.top nav a:hover { background: rgba(255,255,255,.06); color: var(--ink); }
+@media (max-width: 640px) { .top nav a:nth-child(n+3) { display: none; } }
+
+/* ───── 첫 화면: 배경은 실제로 작성한 코드 ───── */
+.hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+.hero .role, .hero .eyebrow { text-shadow: 0 2px 20px rgba(7,8,12,.95); }
+.hero h1 { filter: drop-shadow(0 4px 30px rgba(7,8,12,.9)); }
+.code-bg { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; padding: 0 24px; pointer-events: none; user-select: none; }
+.code-bg pre { margin: 0; font: 12.5px/1.75 var(--mono); color: rgba(255,255,255,.3); white-space: pre; overflow: hidden; animation: drift 90s linear infinite; }
+.code-bg pre:nth-child(2) { animation-duration: 115s; animation-direction: reverse; }
+.code-bg pre:nth-child(3) { animation-duration: 100s; }
+.code-bg pre .k { color: rgba(199,146,234,.7); } .code-bg pre .s { color: rgba(195,232,141,.6); } .code-bg pre .c { color: rgba(140,150,170,.5); } .code-bg pre .n { color: rgba(247,140,108,.7); } .code-bg pre .ty { color: rgba(130,170,255,.65); }
+@keyframes drift { to { transform: translateY(-50%); } }
+.hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 65% at 0% 100%, rgba(139,107,255,.28), transparent 70%),
+    radial-gradient(ellipse 45% 55% at 100% 0%, rgba(43,209,178,.2), transparent 70%),
+    linear-gradient(90deg, rgba(7,8,12,.9) 0%, rgba(7,8,12,.82) 30%, rgba(7,8,12,.35) 50%, rgba(7,8,12,.15) 75%, rgba(7,8,12,.25)); }
+.hero-in { position: relative; z-index: 1; display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(24px, 4vw, 56px); align-items: center; min-height: calc(100svh - 58px); padding: 64px 0; }
+.hero h1 { font-size: clamp(76px, 12.5vw, 176px); line-height: .92; letter-spacing: -.065em; margin: 16px 0 24px; font-weight: 800; }
+.hero h1 span { display: inline-block; background: linear-gradient(180deg, #fff 35%, #8a90a0); -webkit-background-clip: text; background-clip: text; color: transparent; animation: rise .8s cubic-bezier(.2,.8,.2,1) both; }
+.hero h1 span:nth-child(2) { animation-delay: .07s; } .hero h1 span:nth-child(3) { animation-delay: .14s; }
+@keyframes rise { from { transform: translateY(40%); opacity: 0; } }
+.hero .role { font-size: clamp(18px, 2vw, 23px); font-weight: 600; color: var(--ink-2); max-width: 540px; margin: 0 0 30px; animation: fade .8s .25s both; }
+.hero .role em { font-style: normal; background: linear-gradient(90deg, var(--mgf), var(--fc)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@keyframes fade { from { opacity: 0; } }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.hero .cta { animation: fade .8s .35s both; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none; border: 1px solid var(--line-2); background: rgba(255,255,255,.04); transition: background .2s, border-color .2s, transform .2s; }
+.btn:hover { background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.3); transform: translateY(-1px); }
+.btn.solid { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn.solid:hover { background: #fff; }
+.btn.ac { background: var(--ac); border-color: var(--ac); color: #06070b; }
+.btn.ac:hover { background: color-mix(in srgb, var(--ac) 85%, #fff); }
+.btn.sm { padding: 9px 15px; font-size: 14px; }
+.cta.repos { margin-top: 10px; }
+.btn.repo { gap: 8px; }
+.btn.repo.mgf { border-color: rgba(139,107,255,.55); color: #d6ccff; } .btn.repo.mgf:hover { background: rgba(139,107,255,.16); }
+.btn.repo.fc { border-color: rgba(43,209,178,.5); color: #b8f3e7; } .btn.repo.fc:hover { background: rgba(43,209,178,.14); }
+
+/* 터미널 */
+.term { border-radius: 14px; background: rgba(13,15,21,.92); border: 1px solid var(--line-2); box-shadow: 0 40px 100px -30px rgba(0,0,0,.9), 0 0 90px -20px rgba(139,107,255,.3); overflow: hidden; animation: fade .8s .2s both; }
+.chrome { display: flex; align-items: center; gap: 7px; padding: 11px 14px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.02); }
+.chrome i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
+.chrome i:nth-child(2) { background: #febc2e; } .chrome i:nth-child(3) { background: #28c840; }
+.chrome span { margin-left: 8px; font: 12px var(--mono); color: var(--ink-3); }
+.chrome .live { margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--ok); }
+.chrome .live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); animation: blink 1.4s infinite; }
+@keyframes blink { 50% { opacity: .3; } }
+.log { height: 380px; padding: 12px 16px 16px; font: 12.5px/1.85 var(--mono); overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
+.log div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; animation: lin .3s ease-out; }
+@keyframes lin { from { opacity: 0; transform: translateY(5px); } }
+.log .t { color: #474d5c; } .log .m { color: var(--info); font-weight: 600; } .log .ok { color: var(--ok); } .log .warn { color: var(--warn); } .log .err { color: var(--err); } .log .fb { color: var(--mgf); } .log .fc { color: var(--fc); } .log .dim { color: var(--ink-3); }
+@media (max-width: 960px) { .hero-in { grid-template-columns: 1fr; min-height: 0; padding: 56px 0; } .log { height: 280px; font-size: 11.5px; } .code-bg { grid-template-columns: 1fr 1fr; } .code-bg pre:nth-child(3) { display: none; } }
+
+/* 배너 v2: 왼쪽 글 + 작은 터미널, 오른쪽 실제 구조도 위로 요청이 흐름 */
+.hero-in > * { min-width: 0; }
+.hero-in { grid-template-columns: .88fr 1.12fr; gap: clamp(20px, 3vw, 44px); padding: 48px 0 40px; }
+.hero h1 { font-size: clamp(68px, 9.6vw, 150px); margin: 14px 0 20px; }
+.hero .role { margin-bottom: 24px; }
+.hero .term { margin-top: 28px; transform: none; }
+.hero .log { height: 214px; font-size: 12px; }
+.graph { position: relative; height: min(700px, calc(100svh - 150px)); min-height: 520px; border-radius: 22px; border: 1px solid var(--line); background:
+  radial-gradient(ellipse 60% 50% at 40% 30%, rgba(139,107,255,.12), transparent 70%),
+  radial-gradient(ellipse 60% 50% at 40% 75%, rgba(43,209,178,.10), transparent 70%),
+  linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 32px 32px,
+  linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 32px 32px,
+  rgba(9,10,15,.93);
+  box-shadow: 0 40px 120px -40px rgba(0,0,0,.9); overflow: hidden; animation: fade .9s .15s both; }
+.graph canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.graph .g-top { position: absolute; left: 18px; right: 18px; top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font: 11px var(--mono); color: var(--ink-3); letter-spacing: .08em; pointer-events: none; }
+.graph .g-top b { color: var(--ink-2); font-weight: 600; }
+.graph .legend { position: absolute; left: 18px; bottom: 14px; display: flex; flex-wrap: wrap; gap: 14px; font: 11px var(--mono); color: var(--ink-3); pointer-events: none; }
+.graph .legend span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--c); box-shadow: 0 0 8px var(--c); vertical-align: 0; }
+.graph .now { position: absolute; right: 18px; bottom: 12px; max-width: 60%; text-align: right; font: 600 12px var(--mono); color: var(--ink); background: rgba(0,0,0,.5); border: 1px solid var(--line-2); padding: 6px 10px; border-radius: 8px; pointer-events: none; transition: opacity .3s; }
+@media (max-width: 960px) { .hero-in { grid-template-columns: 1fr; } .graph { height: 420px; min-height: 0; order: 2; } .hero .log { height: 180px; } .graph .now { display: none; } }
+@media (max-width: 520px) { .graph { height: 360px; } .graph .g-top span:last-child { display: none; } }
+
+/* 기술 띠 (보기만, 조작 없음) */
+.marquee { border-bottom: 1px solid var(--line); padding: 18px 0; overflow: hidden; }
+.marquee .row { display: flex; width: max-content; gap: 44px; animation: mq 46s linear infinite; font-size: clamp(26px, 3.6vw, 46px); font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
+.marquee .row span { color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.3); white-space: nowrap; }
+.marquee .row span:nth-child(odd) { color: var(--ink); -webkit-text-stroke: 0; }
+@keyframes mq { to { transform: translateX(-50%); } }
+
+/* 숫자 */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); }
+.stat { padding: 40px clamp(14px, 2.4vw, 30px); border-left: 1px solid var(--line); }
+.stat:first-child { border-left: 0; padding-left: 0; }
+.stat b { display: block; font-size: clamp(48px, 6vw, 88px); font-weight: 800; line-height: 1; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.stat span { display: block; margin-top: 8px; color: var(--ink-2); font-size: 15px; }
+@media (max-width: 760px) { .stats { grid-template-columns: 1fr 1fr; } .stat:nth-child(3) { border-left: 0; padding-left: 0; } .stat:nth-child(n+3) { border-top: 1px solid var(--line); } }
+
+/* 섹션 */
+.sec { padding: clamp(80px, 10vw, 130px) 0 0; }
+.sec-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 40px; }
+.sec-head h2 { margin: 10px 0 0; font-size: clamp(40px, 6vw, 80px); line-height: 1; letter-spacing: -.055em; font-weight: 800; }
+.sec-head p { margin: 0; max-width: 440px; color: var(--ink-2); }
+
+/* ───── 프로젝트 ───── */
+.proj { --ac: var(--mgf); border: 1px solid var(--line); border-radius: 24px; background: radial-gradient(ellipse 60% 40% at 100% 0%, color-mix(in srgb, var(--ac) 10%, transparent), transparent 70%), var(--bg); padding: clamp(22px, 3.5vw, 44px); margin-bottom: 28px; }
+.proj.fc { --ac: var(--fc); }
+.p-top { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; align-items: start; }
+.p-top .tag { font-family: var(--mono); font-size: 12px; color: var(--ac); letter-spacing: .1em; }
+.p-top h3 { margin: 6px 0 12px; font-size: clamp(38px, 5.4vw, 70px); letter-spacing: -.055em; line-height: 1; }
+.p-top h3 small { font-size: .34em; color: var(--ink-3); font-weight: 600; letter-spacing: -.01em; margin-left: 8px; }
+.p-top p { margin: 0; font-size: 17px; color: var(--ink-2); }
+.p-top .cta { margin-top: 20px; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: 0; }
+.facts div { background: var(--bg-2); padding: 11px 15px; }
+.facts dt { font: 10.5px var(--mono); letter-spacing: .12em; color: var(--ac); }
+.facts dd { margin: 2px 0 0; font-weight: 600; font-size: 14px; }
+@media (max-width: 860px) { .p-top { grid-template-columns: 1fr; } }
+
+/* 기능 보기: 왼쪽 목록을 누르면 오른쪽 화면이 바뀜 */
+.feat { display: grid; grid-template-columns: 320px 1fr; gap: 22px; margin-top: 32px; }
+.feat-list { display: grid; gap: 6px; align-content: start; margin: 0; padding: 0; list-style: none; }
+.feat-list button { width: 100%; text-align: left; border: 1px solid var(--line); background: var(--bg-2); border-radius: 12px; padding: 13px 15px; cursor: pointer; display: grid; grid-template-columns: 28px 1fr; gap: 2px 8px; transition: border-color .2s, background .2s; }
+.feat-list button:hover { border-color: var(--line-2); }
+.feat-list button .n { font: 600 12px var(--mono); color: var(--ink-3); padding-top: 3px; grid-row: span 2; }
+.feat-list button b { font-size: 15.5px; }
+.feat-list button span:not(.n) { grid-column: 2; font-size: 13px; color: var(--ink-3); }
+.feat-list button[aria-selected="true"] { border-color: color-mix(in srgb, var(--ac) 65%, transparent); background: color-mix(in srgb, var(--ac) 10%, var(--bg-2)); }
+.feat-list button[aria-selected="true"] .n { color: var(--ac); }
+.screen { border: 1px solid var(--line-2); border-radius: 14px; overflow: hidden; background: var(--bg-2); box-shadow: 0 40px 90px -40px color-mix(in srgb, var(--ac) 50%, transparent); }
+.screen .bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+.screen .bar i { width: 9px; height: 9px; border-radius: 50%; background: #2c313c; }
+.screen .bar .url { margin-left: 8px; flex: 1; font: 11px var(--mono); color: var(--ink-3); background: var(--bg-3); border-radius: 6px; padding: 3px 10px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.screen .bar .cnt { font: 11px var(--mono); color: var(--ink-3); }
+.shots { position: relative; aspect-ratio: 1320 / 900; background: #0a0b10; }
+.shots img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity .4s; }
+.shots img.on { opacity: 1; }
+.shots .nav { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(0,0,0,.55); color: #fff; cursor: pointer; display: grid; place-items: center; z-index: 2; }
+.shots .nav:hover { background: rgba(0,0,0,.8); }
+.shots .nav.l { left: 10px; } .shots .nav.r { right: 10px; }
+.desc { padding: 16px 18px 18px; border-top: 1px solid var(--line); }
+.desc h4 { margin: 0 0 6px; font-size: 18px; letter-spacing: -.02em; }
+.desc p { margin: 0; color: var(--ink-2); font-size: 15px; }
+.desc code, .inc code { font: .88em var(--mono); background: rgba(255,255,255,.07); padding: 1px 5px; border-radius: 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.chips span { font: 11.5px var(--mono); padding: 3px 10px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--ac) 45%, transparent); color: color-mix(in srgb, var(--ac) 80%, #fff); background: color-mix(in srgb, var(--ac) 10%, transparent); }
+@media (max-width: 960px) {
+  .feat { grid-template-columns: 1fr; }
+  .feat-list { grid-template-columns: 1fr 1fr; }
+  .feat-list button span:not(.n) { display: none; }
+}
+
+/* 요청 흐름 */
+.flow { margin-top: 22px; border: 1px solid var(--line); border-radius: 16px; padding: 20px; background: var(--bg-2); }
+.flow-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.flow-h h4 { margin: 0; font-size: 16px; }
+.lane { display: flex; align-items: stretch; }
+.node { flex: 1 1 0; min-width: 0; border: 1px solid var(--line-2); border-radius: 10px; padding: 10px 12px; background: var(--bg); }
+.node b { display: block; font-size: 14px; }
+.node span { display: block; font: 11px var(--mono); color: var(--ink-3); margin-top: 2px; }
+.node.hl { border-color: color-mix(in srgb, var(--ac) 60%, transparent); box-shadow: 0 0 24px -12px var(--ac); }
+.wire { flex: 0 0 clamp(16px, 2.6vw, 38px); position: relative; align-self: center; height: 2px; background: repeating-linear-gradient(90deg, var(--line-2) 0 6px, transparent 6px 10px); }
+.wire::after { content: ""; position: absolute; top: -3px; left: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--ac); box-shadow: 0 0 10px var(--ac); animation: pkt 1.8s linear infinite; animation-delay: var(--d, 0s); }
+@keyframes pkt { from { left: -4px; opacity: 0; } 15%, 85% { opacity: 1; } to { left: calc(100% - 4px); opacity: 0; } }
+.ext { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.ext .node { border-style: dashed; }
+.ext .node em { font-style: normal; display: inline-block; margin-top: 7px; font: 10.5px var(--mono); padding: 2px 8px; border-radius: 6px; background: rgba(251,191,36,.1); color: var(--warn); border: 1px solid rgba(251,191,36,.25); }
+@media (max-width: 760px) {
+  .lane { flex-direction: column; }
+  .wire { flex-basis: 18px; width: 2px; height: auto; background: repeating-linear-gradient(180deg, var(--line-2) 0 6px, transparent 6px 10px); }
+  .wire::after { display: none; }
+  .ext { grid-template-columns: 1fr; }
+}
+
+/* ───── 코드 ───── */
+.code-box { --ac: var(--mgf); border: 1px solid var(--line-2); border-radius: 18px; overflow: hidden; background: var(--bg-2); box-shadow: 0 50px 120px -60px var(--ac); transition: box-shadow .4s; }
+.code-tabs { display: flex; border-bottom: 1px solid var(--line); overflow-x: auto; background: #0a0c11; }
+.code-tabs button { border: 0; background: none; padding: 14px 18px; cursor: pointer; font: 600 13px var(--mono); color: var(--ink-3); border-bottom: 2px solid transparent; white-space: nowrap; }
+.code-tabs button:hover { color: var(--ink-2); }
+.code-tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ac); background: var(--bg-2); }
+.code-body { display: grid; grid-template-columns: 1fr 1.6fr; }
+.code-note { padding: 26px; border-right: 1px solid var(--line); }
+.code-note .tag { font: 11.5px var(--mono); color: var(--ac); letter-spacing: .08em; }
+.code-note h4 { margin: 8px 0 12px; font-size: 23px; letter-spacing: -.03em; line-height: 1.35; }
+.code-note p { margin: 0 0 12px; color: var(--ink-2); font-size: 15px; }
+.code-note ol { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 14.5px; }
+.code-note li { margin: 4px 0; }
+.code-note code { font: .9em var(--mono); background: rgba(255,255,255,.07); padding: 1px 5px; border-radius: 4px; }
+.code-note .file { margin-top: 18px; font: 11.5px var(--mono); color: var(--ink-3); word-break: break-all; }
+.code-pre, .code-pre *, .code-bg pre, .code-bg pre * { font-variant-ligatures: none !important; font-feature-settings: "liga" 0, "calt" 0 !important; }
+.code-pre { margin: 0; padding: 20px 0; overflow: auto; max-height: 560px; font: 13px/1.75 var(--mono); background: #0a0c11; }
+.code-pre .ln { display: block; padding-right: 22px; white-space: pre; }
+.code-pre .ln i { display: inline-block; width: 46px; padding-right: 16px; text-align: right; color: #363b47; font-style: normal; user-select: none; }
+.code-pre .ln.hl { background: color-mix(in srgb, var(--ac) 12%, transparent); box-shadow: inset 3px 0 var(--ac); }
+.code-pre .k { color: var(--kw); } .code-pre .s { color: var(--str); } .code-pre .c { color: var(--com); font-style: italic; } .code-pre .n { color: var(--num); } .code-pre .ty { color: var(--typ); }
+@media (max-width: 900px) { .code-body { grid-template-columns: 1fr; } .code-note { border-right: 0; border-bottom: 1px solid var(--line); } .code-pre { font-size: 12px; } }
+
+/* ───── 문제 해결 ───── */
+.filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.filters button { font: 600 13px var(--mono); color: var(--ink-2); background: none; border: 1px solid var(--line-2); padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.incs { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
+.inc { --ac: var(--mgf); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; background: var(--bg-2); position: relative; overflow: hidden; transition: border-color .2s, transform .2s; }
+.inc:hover { border-color: var(--line-2); transform: translateY(-2px); }
+.inc.fc { --ac: var(--fc); }
+.inc::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--ac); }
+.inc[hidden] { display: none; }
+.inc .meta { display: flex; justify-content: space-between; gap: 10px; font: 11px var(--mono); letter-spacing: .06em; color: var(--ink-3); }
+.inc .meta .sev { color: var(--ac); }
+.inc h4 { margin: 10px 0 14px; font-size: 17.5px; line-height: 1.4; letter-spacing: -.02em; }
+.inc dl { margin: 0; display: grid; gap: 10px; }
+.inc dt { font: 10.5px var(--mono); letter-spacing: .14em; color: var(--err); }
+.inc dt.fix { color: var(--ok); }
+.inc dd { margin: 2px 0 0; color: var(--ink-2); font-size: 14.5px; }
+.quote { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.quote blockquote { margin: 0; padding: 24px 26px; border-radius: 16px; border: 1px solid var(--line); color: var(--ink-2); font-size: 16px; }
+.quote cite { display: block; margin-top: 12px; font: normal 12px var(--mono); }
+.quote .m cite { color: var(--mgf); } .quote .f cite { color: var(--fc); }
+@media (max-width: 860px) { .quote { grid-template-columns: 1fr; } }
+
+/* ───── 소개 ───── */
+.about { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(28px, 5vw, 72px); }
+.about .txt p { margin: 0 0 16px; font-size: 17px; color: var(--ink-2); }
+.about .txt p:first-child { font-size: clamp(21px, 2.2vw, 28px); color: var(--ink); line-height: 1.45; letter-spacing: -.02em; font-weight: 600; }
+.cards { display: grid; gap: 10px; align-content: start; margin: 0; }
+.card { border: 1px solid var(--line); border-radius: 14px; padding: 15px 18px; display: grid; grid-template-columns: 90px 1fr; gap: 12px; background: var(--bg-2); }
+.card dt { font: 11px var(--mono); letter-spacing: .12em; color: var(--ink-3); padding-top: 3px; }
+.card dd { margin: 0; font-weight: 700; }
+.card dd span { display: block; font-weight: 500; font-size: 14px; color: var(--ink-2); }
+.card dd + dd { margin-top: 8px; }
+.card a { text-decoration: none; border-bottom: 1px solid var(--line-2); }
+.card a:hover { border-color: var(--ink); }
+.skills { margin-top: 44px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.skills div { background: var(--bg); padding: 18px; }
+.skills h5 { margin: 0 0 8px; font: 600 11px var(--mono); letter-spacing: .12em; color: var(--ink-3); }
+.skills ul { list-style: none; margin: 0; padding: 0; font-size: 14.5px; display: grid; gap: 3px; }
+@media (max-width: 900px) { .about { grid-template-columns: 1fr; } .skills { grid-template-columns: 1fr 1fr; } }
+
+.end { margin-top: clamp(90px, 11vw, 150px); padding: 70px 0 40px; border-top: 1px solid var(--line); position: relative; }
+.end::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 260px; background: radial-gradient(ellipse 50% 100% at 50% 0%, rgba(139,107,255,.16), transparent 70%); pointer-events: none; }
+.end .row { position: relative; display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
+.end h2 { margin: 10px 0 0; font-size: clamp(44px, 7vw, 96px); letter-spacing: -.055em; line-height: 1; }
+.end footer { margin-top: 60px; font: 11px var(--mono); color: var(--ink-3); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+/* ───── 페이지 배경 ───── */
+body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(rgba(255,255,255,.1) 1px, transparent 1px) 0 0 / 200px 200px,
+    linear-gradient(90deg, rgba(255,255,255,.1) 1px, transparent 1px) 0 0 / 200px 200px; }
+body::after { content: ""; position: fixed; inset: -20%; z-index: -1; pointer-events: none; opacity: .9;
+  background:
+    radial-gradient(closest-side, rgba(139,107,255,.34), transparent) 8% 18% / 60vmax 60vmax no-repeat,
+    radial-gradient(closest-side, rgba(43,209,178,.26), transparent) 92% 72% / 55vmax 55vmax no-repeat,
+    radial-gradient(closest-side, rgba(96,165,250,.18), transparent) 60% 0% / 45vmax 45vmax no-repeat;
+  animation: glow 38s ease-in-out infinite alternate; }
+@keyframes glow { 0% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(4%, 6%) rotate(8deg); } 100% { transform: translate(-5%, 2%) rotate(-6deg); } }
+
+main { overflow-x: clip; }
+/* 섹션 워터마크: 외곽선만 있는 큰 명령어 */
+.sec, .end { position: relative; }
+.sec > :not(.wm), .end > :not(.wm) { position: relative; z-index: 1; }
+.wm { position: absolute; z-index: 0; top: clamp(0px, 2.5vw, 30px); right: -3vw; pointer-events: none; user-select: none; white-space: nowrap;
+  font: 800 clamp(64px, 12.5vw, 190px)/1 var(--mono); letter-spacing: -.06em; color: rgba(255,255,255,.025); -webkit-text-stroke: 1.5px rgba(255,255,255,.16);
+  transform: translateX(var(--wx, 0)); will-change: transform; }
+.wm b { -webkit-text-stroke: 1.5px var(--wc, rgba(139,107,255,.5)); color: color-mix(in srgb, var(--wc, rgba(139,107,255,.6)) 12%, transparent); font-weight: 800; }
+.end .wm { top: 10px; right: auto; left: -2vw; }
+
+/* 프로젝트 카드 뒤에 실제 화면을 흐리게 */
+.proj { position: relative; overflow: hidden; isolation: isolate; }
+.proj::before { content: ""; position: absolute; z-index: -1; right: -6%; top: -8%; width: 70%; height: 70%; background: var(--shot) center top / cover no-repeat; opacity: .3; filter: blur(1px) saturate(1.2);
+  mask-image: radial-gradient(ellipse 70% 70% at 70% 30%, #000 20%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse 70% 70% at 70% 30%, #000 20%, transparent 75%); transform: rotate(-4deg); }
+
+/* 왼쪽 레일: 커밋 그래프 모양의 진행 표시 */
+.rail { position: fixed; left: 26px; top: 50%; transform: translateY(-50%); z-index: 30; display: none; opacity: 0; transition: opacity .4s; }
+.rail.show { opacity: 1; }
+@media (min-width: 1380px) { .rail { display: block; } }
+.rail ol { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 30px; }
+.rail ol::before { content: ""; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 2px; background: var(--line-2); border-radius: 2px; }
+.rail .fill { position: absolute; left: 5px; top: 6px; width: 2px; height: calc(var(--rp, 0) * (100% - 12px)); background: linear-gradient(var(--mgf), var(--fc)); border-radius: 2px; }
+.rail a { position: relative; display: flex; align-items: center; gap: 12px; text-decoration: none; font: 600 11px var(--mono); letter-spacing: .08em; color: var(--ink-3); }
+.rail a::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--line-2); box-sizing: border-box; transition: all .3s; }
+.rail a span { opacity: 0; transform: translateX(-4px); transition: all .25s; }
+.rail a:hover span, .rail a.on span { opacity: 1; transform: none; }
+.rail a.on { color: var(--ink); }
+.rail a.on::before { border-color: var(--ink); background: var(--ink); box-shadow: 0 0 0 4px rgba(255,255,255,.08); }
+.rail a.past::before { border-color: var(--mgf); background: var(--mgf); }
+
+/* 나타나기 (한 번만, 짧게) */
+.rv { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rv { opacity: 1; transform: none; } }
+</style>
 </head>
-<body data-v="home">
+<body>
 
-<header class="bar">
-  <div class="bar-in">
-    <a class="logo" href="index.html">주성현</a>
-    <nav class="views">
-      <a href="index.html" data-v="home">소개</a>
-      <a href="metagamefinder/index.html" data-v="mgf">MetaGameFinder</a>
-      <a href="festacal/index.html" data-v="festacal">FestaCal</a>
-    </nav>
-    <button class="icon-btn" id="theme" type="button" aria-label="화면 모드 전환"></button>
-  </div>
-</header>
+<header class="top"><div class="wrap">
+  <a class="me" href="#">주성현</a>
+  <nav><a href="#about">소개</a><a href="#work">프로젝트</a><a href="#code">코드</a><a href="#incidents">문제 해결</a></nav>
+</div></header>
 
-<div class="page">
-<section class="view on" id="v-home">
-  <div class="bento">
-    <div class="t s12 hero">
-      <div class="wall" aria-hidden="true"><div class="wcol"><img src="assets/metagamefinder/01-home.png" alt="" loading="eager"><img src="assets/festacal/02-map.png" alt="" loading="eager"><img src="assets/metagamefinder/05-ai-search.png" alt="" loading="eager"><img src="assets/festacal/03-detail.png" alt="" loading="eager"><img src="assets/metagamefinder/01-home.png" alt="" loading="eager"><img src="assets/festacal/02-map.png" alt="" loading="eager"><img src="assets/metagamefinder/05-ai-search.png" alt="" loading="eager"><img src="assets/festacal/03-detail.png" alt="" loading="eager"></div><div class="wcol"><img src="assets/festacal/01-home.png" alt="" loading="eager"><img src="assets/metagamefinder/06-detail.png" alt="" loading="eager"><img src="assets/metagamefinder/10-light-mode.png" alt="" loading="eager"><img src="assets/festacal/05-mypage.png" alt="" loading="eager"><img src="assets/festacal/01-home.png" alt="" loading="eager"><img src="assets/metagamefinder/06-detail.png" alt="" loading="eager"><img src="assets/metagamefinder/10-light-mode.png" alt="" loading="eager"><img src="assets/festacal/05-mypage.png" alt="" loading="eager"></div><div class="wcol"><img src="assets/metagamefinder/03-explore.png" alt="" loading="eager"><img src="assets/metagamefinder/07-detail-media.png" alt="" loading="eager"><img src="assets/festacal/01-home.png" alt="" loading="eager"><img src="assets/metagamefinder/04-explore-genre.png" alt="" loading="eager"><img src="assets/metagamefinder/03-explore.png" alt="" loading="eager"><img src="assets/metagamefinder/07-detail-media.png" alt="" loading="eager"><img src="assets/festacal/01-home.png" alt="" loading="eager"><img src="assets/metagamefinder/04-explore-genre.png" alt="" loading="eager"></div></div>
-      <div class="hero-copy">
-        <p class="lbl">BACKEND DEVELOPER · 신구대학교</p>
-        <h1>주성현</h1>
-        <p>Java와 Spring Boot로 공공 API 연동, 토큰 인증, 테스트 코드 작성까지 직접 구현한 신입 백엔드 개발자</p>
-        <div class="hero-btns">
-          <a class="hb mgf" href="metagamefinder/index.html">MetaGameFinder →</a>
-          <a class="hb fc" href="festacal/index.html">FestaCal →</a>
-          <a class="hb gh2" href="https://github.com/2022136020" target="_blank" rel="noopener">GitHub</a>
-        </div>
+<nav class="rail" aria-label="섹션 이동"><ol><i class="fill"></i>
+  <li><a href="#about"><span>ABOUT</span></a></li>
+  <li><a href="#work"><span>PROJECTS</span></a></li>
+  <li><a href="#code"><span>CODE</span></a></li>
+  <li><a href="#incidents"><span>DEBUG</span></a></li>
+  <li><a href="#contact"><span>CONTACT</span></a></li>
+</ol></nav>
+<main>
+<section class="hero">
+  <div class="code-bg" aria-hidden="true"><pre id="bg1"></pre><pre id="bg2"></pre><pre id="bg3"></pre></div>
+  <div class="wrap hero-in">
+    <div>
+      <p class="eyebrow"><b>BACKEND DEVELOPER</b> · 신구대학교 · 2027.02 졸업 예정</p>
+      <h1><span>주</span><span>성</span><span>현</span></h1>
+      <p class="role"><em>외부 API 데이터</em>를 저장하고 가공해 서비스로 연결하는 신입 백엔드 개발자</p>
+      <div class="cta">
+        <a class="btn solid" href="#about">소개 보기</a>
+        <a class="btn" href="#work">프로젝트 보기</a>
+      </div>
+      <div class="cta repos">
+        <a class="btn sm repo mgf" href="https://github.com/2022136020/MetaGameFinder" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>MetaGameFinder 저장소</a>
+        <a class="btn sm repo fc" href="https://github.com/2022136020/festacal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>FestaCal 저장소</a>
+      </div>
+      <div class="term" aria-label="서버 로그 예시">
+        <div class="chrome"><i></i><i></i><i></i><span>~/server.log</span><span class="live">LIVE</span></div>
+        <div class="log" id="log"></div>
       </div>
     </div>
-    <div class="t s12 strip">
-      <div class="stats">
-        <div class="stat"><b>2</b><span>진행한 프로젝트</span></div>
-        <div class="stat"><b>6</b><span>지원 언어 (MetaGameFinder)</span></div>
-        <div class="stat"><b>78</b><span>백엔드 테스트 (FestaCal)</span></div>
-        <div class="stat"><b>3</b><span>연동한 공공 API</span></div>
-      </div>
-    </div>
-
-    <div class="t s12 about">
-      <p class="lbl">소개</p>
-      <div class="intro-text">
-        <p>신구대학교 3학년이며 2027년 2월 졸업 예정입니다. 두 번의 팀 프로젝트에서 외부 API로 받은 데이터를 저장하고 가공해 서비스에 연결하는 백엔드 작업을 맡았습니다.</p>
-        <p>MetaGameFinder에서는 IGDB 게임 데이터 모델과 검색·정렬 로직, DB를 설계했습니다. 번역 API 한도 초과와 AI 응답 오류를 겪으면서, 외부 서비스가 실패하는 경우를 미리 생각하고 대체 처리를 넣어 두는 습관이 생겼습니다.</p>
-        <p>FestaCal에서는 3인 팀의 팀장을 맡아 기획과 일정, 문서를 관리했고, 이후 토큰 인증 방식 변경과 우천 경고 판단 로직 수정을 진행했습니다. 문제가 생기면 서버 응답과 로그를 직접 확인해 원인을 찾고, 해결 과정을 문서로 남기려고 합니다.</p>
-      </div>
-      <p class="lbl">인적 사항</p>
-      <dl>
-        <div><dt>학력</dt><dd>신구대학교 3학년<span>2027.02 졸업 예정</span></dd></div>
-        <div><dt>자격증</dt><dd>SQLD<span>취득</span></dd><dd>정보처리산업기사<span>필기 합격 · 실기 예정</span></dd></div>
-        <div><dt>연락처</dt><dd><a href="tel:01079283200">010-7928-3200</a></dd></div>
-        <div><dt>GitHub</dt><dd><a href="https://github.com/2022136020" target="_blank" rel="noopener">github.com/2022136020</a></dd></div>
-      </dl>
-    </div>
-
-    <a class="t s6 proj mgf" href="metagamefinder/index.html">
-      <div class="img"><img src="assets/metagamefinder/01-home.png" alt="MetaGameFinder 홈 화면"></div>
-      <div class="txt">
-        <span class="kind">게임 정보 · AI 검색</span>
-        <h2>MetaGameFinder</h2>
-        <p>IGDB 게임 데이터와 AI 자연어 검색으로 취향에 맞는 게임을 찾고, 찜하고, 리뷰로 기록하는 서비스</p>
-        <div class="foot"><span>2026.03 – 06 · 2인 팀 · 11월 UI 리뉴얼</span><span class="go">보기 →</span></div>
-      </div>
-    </a>
-    <a class="t s6 proj fc" href="festacal/index.html">
-      <div class="img"><img src="assets/festacal/01-home.png" alt="FestaCal 홈 화면"></div>
-      <div class="txt">
-        <span class="kind">축제·공연·전시 · 날씨 연동</span>
-        <h2>FestaCal <small>페스타콜</small></h2>
-        <p>전국 축제·공연·전시를 한곳에서 찾고, 비 예보가 있으면 캘린더에서 미리 알려 주는 서비스</p>
-        <div class="foot"><span>2026.09 – 10 · 캡스톤 3인 팀 (팀장)</span><span class="go">보기 →</span></div>
-      </div>
-    </a>
-
-    <div class="t s4 dig">
-      <span class="from">MetaGameFinder</span>
-      <h3>번역 API 한도 초과</h3>
-      <p>번역 결과를 메모리에만 저장해서 서버를 다시 켤 때마다 같은 내용을 또 번역하고 있었습니다. 결과를 DB에 저장하도록 바꿔 해결했습니다.</p>
-    </div>
-    <div class="t s4 dig">
-      <span class="from">FestaCal</span>
-      <h3>표시되지 않던 우천 경고</h3>
-      <p>캘린더의 우천 경고 배너가 실제로는 한 번도 표시되지 않고 있었습니다. 서버 응답과 판단 기준을 고친 뒤, 기상청 예보와 직접 대조해 확인했습니다.</p>
-    </div>
-    <div class="t s4 dig">
-      <span class="from">FestaCal</span>
-      <h3>한글 경로에서만 실패한 서버 실행</h3>
-      <p>사용자 폴더 이름이 한글인 PC에서만 서버가 실행되지 않았습니다. 빌드 플러그인의 파일 인코딩 문제였고, 플러그인 버전을 올려 해결했습니다.</p>
-    </div>
-
-    <div class="t s12">
-      <p class="lbl">기술 스택</p>
-      <div class="skills">
-        <div><h4>Backend</h4><ul><li>Java 21</li><li>Spring Boot 3 · JPA</li><li>Servlet / JSP</li><li>JUnit</li></ul></div>
-        <div><h4>Frontend</h4><ul><li>React 19 · Vite</li><li>JavaScript</li><li>HTML / CSS</li><li>반응형 · 다크 모드</li></ul></div>
-        <div><h4>Data</h4><ul><li>MariaDB</li><li>MySQL</li><li>PostgreSQL</li></ul></div>
-        <div><h4>AI · Open API</h4><ul><li>LangChain4j · Groq</li><li>IGDB</li><li>TourAPI · KCISA</li><li>기상청 · Kakao Map</li></ul></div>
-        <div><h4>Tools</h4><ul><li>Git · Maven</li><li>Docker · Render</li><li>Figma</li><li>Playwright</li></ul></div>
-      </div>
+    <div class="graph" aria-label="두 서비스의 구조와 요청 흐름">
+      <canvas id="graph"></canvas>
+      <div class="g-top"><span><b>SYSTEM MAP</b> · MetaGameFinder + FestaCal</span><span>로그와 같이 움직입니다</span></div>
+      <div class="legend"><span style="--c:#60a5fa">요청</span><span style="--c:#4ade80">성공</span><span style="--c:#fb7185">실패</span><span style="--c:#c084fc">대체 처리</span><span style="--c:#fbbf24">경고</span></div>
+      <div class="now" id="now"></div>
     </div>
   </div>
 </section>
+
+<div class="marquee" aria-hidden="true"><div class="row" id="mq"></div></div>
+
+<div class="wrap stats">
+  <div class="stat rv"><b data-n="2">2</b><span>진행한 프로젝트</span></div>
+  <div class="stat rv"><b data-n="6">6</b><span>지원 언어 · MetaGameFinder</span></div>
+  <div class="stat rv"><b data-n="78">78</b><span>백엔드 테스트 · FestaCal</span></div>
+  <div class="stat rv"><b data-n="3">3</b><span>연동한 공공 API</span></div>
 </div>
 
-<footer><span>© 2026 주성현</span><span>GitHub Pages</span></footer>
+<!-- ───── 소개 ───── -->
+<section class="wrap sec" id="about">
+  <div class="wm" aria-hidden="true">$ <b>whoami</b></div>
+  <div class="sec-head rv"><div><p class="eyebrow">01 · About</p><h2>소개</h2></div></div>
+  <div class="about">
+    <div class="txt rv">
+      <p>신구대학교 3학년, 2027년 2월 졸업 예정인 신입 백엔드 개발자 주성현입니다.</p>
+      <p>두 번의 팀 프로젝트에서 외부 API로 받은 데이터를 저장하고 가공해 서비스에 연결하는 백엔드 작업을 맡았습니다.</p>
+      <p>MetaGameFinder에서는 IGDB 게임 데이터 모델과 검색·정렬 로직, DB를 설계했습니다. 번역 API 한도 초과와 AI 응답 오류를 겪으면서, 외부 서비스가 실패하는 경우를 미리 생각하고 대체 처리를 넣어 두는 습관이 생겼습니다.</p>
+      <p>FestaCal에서는 3인 팀의 팀장을 맡아 기획과 일정, 문서를 관리했고, 이후 토큰 인증 방식 변경과 우천 경고 판단 로직 수정을 진행했습니다. 문제가 생기면 서버 응답과 로그를 직접 확인해 원인을 찾고, 해결 과정을 문서로 남기려고 합니다.</p>
+    </div>
+    <dl class="cards rv">
+      <div class="card"><dt>EDUCATION</dt><dd>신구대학교 3학년<span>2027.02 졸업 예정</span></dd></div>
+      <div class="card"><dt>CERT</dt><div><dd>SQLD<span>취득</span></dd><dd>정보처리산업기사<span>필기 합격 · 실기 예정</span></dd></div></div>
+      <div class="card"><dt>CONTACT</dt><dd><a href="tel:01079283200">010-7928-3200</a></dd></div>
+      <div class="card"><dt>GITHUB</dt><dd><a href="https://github.com/2022136020" target="_blank" rel="noopener">github.com/2022136020</a><span>MetaGameFinder · festacal</span></dd></div>
+    </dl>
+  </div>
+  <div class="skills rv">
+    <div><h5>BACKEND</h5><ul><li>Java 21</li><li>Spring Boot 3 · JPA</li><li>Servlet / JSP</li><li>JUnit</li></ul></div>
+    <div><h5>DATA</h5><ul><li>MariaDB</li><li>MySQL</li><li>PostgreSQL</li></ul></div>
+    <div><h5>AI · OPEN API</h5><ul><li>LangChain4j · Groq</li><li>IGDB</li><li>TourAPI · KCISA</li><li>기상청 · Kakao Map</li></ul></div>
+    <div><h5>FRONTEND</h5><ul><li>React 19 · Vite</li><li>JavaScript</li><li>HTML / CSS</li></ul></div>
+    <div><h5>TOOLS</h5><ul><li>Git · Maven</li><li>Docker · Render</li><li>Figma</li><li>Playwright</li></ul></div>
+  </div>
+</section>
 
-<dialog id="lb"><img alt=""></dialog>
-<script src="site.js"></script>
+<!-- ───── 프로젝트 ───── -->
+<section class="wrap sec" id="work">
+  <div class="wm" aria-hidden="true">GET <b>/api/projects</b></div>
+  <div class="sec-head rv">
+    <div><p class="eyebrow">02 · Projects</p><h2>프로젝트</h2></div>
+    <p>왼쪽 목록에서 기능을 누르면 해당 화면과 설명이 나옵니다.</p>
+  </div>
+
+  <article class="proj mgf rv" style="--shot:url(assets/metagamefinder/07-detail-media.png)">
+    <div class="p-top">
+      <div><span class="tag">01 · 게임 정보 · AI 검색</span><h3>MetaGameFinder</h3><p>IGDB 게임 데이터와 AI 자연어 검색으로 취향에 맞는 게임을 찾고, 위시리스트와 리뷰로 기록하는 게임 정보 웹 서비스</p>
+        <div class="cta">
+          <a class="btn ac sm" href="https://github.com/2022136020/MetaGameFinder" target="_blank" rel="noopener">GitHub 저장소 ↗</a>
+          <a class="btn sm" href="metagamefinder/index.html">상세 페이지 ↗</a>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>기간</dt><dd>2026.03 – 06 · 11월 개선</dd></div>
+        <div><dt>팀</dt><dd>2인 팀 · 개선은 개인</dd></div>
+        <div><dt>담당</dt><dd>데이터 모델 · 검색 로직 · DB</dd></div>
+        <div><dt>스택</dt><dd>Java 21 · Servlet · MariaDB</dd></div>
+      </dl>
+    </div>
+    <div class="feat" data-url="localhost:8080/metagamefinder">
+      <ul class="feat-list" role="tablist">
+        <li><button role="tab" data-img="assets/metagamefinder/01-home.png" data-chips="IGDB API,hero-image.properties"><span class="n">01</span><b>홈</b><span>IGDB 인기 게임 배너</span></button></li>
+        <li><button role="tab" data-img="assets/metagamefinder/05-ai-search.png" data-chips="LangChain4j,Groq,규칙 기반 폴백"><span class="n">02</span><b>AI 자연어 검색</b><span>문장을 검색 조건으로 변환</span></button></li>
+        <li><button role="tab" data-img="assets/metagamefinder/03-explore.png" data-chips="복합 정렬,무한 스크롤"><span class="n">03</span><b>게임 탐색</b><span>정렬 · 필터 · 보기 방식</span></button></li>
+        <li><button role="tab" data-img="assets/metagamefinder/04-explore-genre.png" data-chips="LocaleFilter,Translation_Cache"><span class="n">04</span><b>다국어</b><span>6개 언어, 번역은 DB에 저장</span></button></li>
+        <li><button role="tab" data-img="assets/metagamefinder/06-detail.png" data-chips="Review,Wishlist"><span class="n">05</span><b>게임 상세</b><span>갤러리 · 리뷰 · 위시리스트</span></button></li>
+      </ul>
+      <div class="screen">
+        <div class="bar"><i></i><i></i><i></i><span class="url"></span><span class="cnt"></span></div>
+        <div class="shots"><button class="nav l" type="button" aria-label="이전 기능">‹</button><button class="nav r" type="button" aria-label="다음 기능">›</button></div>
+        <div class="desc"><h4></h4><p></p><div class="chips"></div></div>
+      </div>
+      <template>
+        <p>인기 게임을 실제 게임 장면 배너로 보여 줍니다. IGDB 아트워크에는 로고나 메뉴 화면이 많아서 실제 장면을 우선 고르고, 예외 게임은 <code>hero-image.properties</code>로 따로 지정했습니다.</p>
+        <p>"친구와 함께 할 협동 게임" 같은 문장을 장르·최소 평점·플랫폼·키워드 조건으로 바꾸고, 바뀐 조건을 태그로 보여 줍니다. LLM 호출이 실패하면 규칙 기반 해석으로 전환해 검색은 유지됩니다.</p>
+        <p>처음에는 모든 게임의 popularity 값이 0으로 저장되어 인기순이 의미가 없었습니다. IGDB PopScore, 조회수, 다운로드 수 순서의 복합 정렬로 기준을 바꿨습니다.</p>
+        <p>장르명과 게임 소개를 언어별로 보여 줍니다. 번역 결과를 메모리에만 두어 재시작할 때마다 한도가 바닥나던 문제를 <code>Translation_Cache</code> 테이블 저장으로 해결했습니다.</p>
+        <p>게임 정보, 동영상·스크린샷 갤러리, 1~10점 평점과 한 줄 평 리뷰, 위시리스트를 제공합니다.</p>
+      </template>
+    </div>
+    <div class="flow">
+      <div class="flow-h"><h4>요청 흐름</h4><span class="eyebrow">request flow</span></div>
+      <div class="lane">
+        <div class="node"><b>브라우저</b><span>JSP · fetch(JSON)</span></div><i class="wire"></i>
+        <div class="node hl"><b>Servlet</b><span>LocaleFilter</span></div><i class="wire" style="--d:.3s"></i>
+        <div class="node hl"><b>GameService</b><span>검색 · 정렬</span></div><i class="wire" style="--d:.6s"></i>
+        <div class="node"><b>GameDAO</b><span>HikariCP</span></div><i class="wire" style="--d:.9s"></i>
+        <div class="node"><b>MariaDB</b><span>게임 · 리뷰 · 번역</span></div>
+      </div>
+      <div class="ext">
+        <div class="node"><b>IGDB API</b><span>게임 데이터</span><em>실패 시 대체 결과 처리</em></div>
+        <div class="node"><b>Groq LLM</b><span>자연어 → 검색 조건</span><em>실패 시 규칙 기반</em></div>
+        <div class="node"><b>번역 API</b><span>Groq → MyMemory</span><em>DB 저장 결과 우선</em></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="proj fc rv" style="--shot:url(assets/festacal/02-map.png)">
+    <div class="p-top">
+      <div><span class="tag">02 · 축제·공연·전시 · 날씨 연동</span><h3>FestaCal<small>페스타콜</small></h3><p>전국 축제·공연·전시를 한곳에서 찾고, 담아 둔 행사에 비 예보가 있으면 캘린더에서 미리 알려 주는 서비스</p>
+        <div class="cta">
+          <a class="btn ac sm" href="https://festacal-frontend.onrender.com" target="_blank" rel="noopener">서비스 열기 ↗</a>
+          <a class="btn sm" href="https://github.com/2022136020/festacal" target="_blank" rel="noopener">GitHub 저장소 ↗</a>
+          <a class="btn sm" href="festacal/index.html">상세 페이지 ↗</a>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>기간</dt><dd>2026.09 – 10 · 11월 개선</dd></div>
+        <div><dt>팀</dt><dd>캡스톤 3인 팀 · 팀장</dd></div>
+        <div><dt>담당</dt><dd>기획 · 개발 · 문서화</dd></div>
+        <div><dt>스택</dt><dd>Spring Boot · JPA · React</dd></div>
+      </dl>
+    </div>
+    <div class="feat" data-url="festacal-frontend.onrender.com">
+      <ul class="feat-list" role="tablist">
+        <li><button role="tab" data-img="assets/festacal/06-tour-home.png" data-chips="Guided Tour"><span class="n">01</span><b>첫 방문 안내</b><span>화면마다 가이드 투어</span></button></li>
+        <li><button role="tab" data-img="assets/festacal/01-home.png" data-chips="TourAPI,KCISA,@Scheduled"><span class="n">02</span><b>홈 · 행사 수집</b><span>공공 API 데이터를 한곳에</span></button></li>
+        <li><button role="tab" data-img="assets/festacal/02-map.png" data-chips="Kakao Map,Haversine"><span class="n">03</span><b>지도</b><span>내 위치 기준 거리순</span></button></li>
+        <li><button role="tab" data-img="assets/festacal/09-weather.png" data-chips="기상청 단기예보"><span class="n">04</span><b>날씨</b><span>2주 날씨 · 실내 행사 추천</span></button></li>
+        <li><button role="tab" data-img="assets/festacal/11-calendar.png" data-chips="강수확률 60%,JUnit"><span class="n">05</span><b>캘린더 우천 경고</b><span>담은 행사에 비 예보 표시</span></button></li>
+      </ul>
+      <div class="screen">
+        <div class="bar"><i></i><i></i><i></i><span class="url"></span><span class="cnt"></span></div>
+        <div class="shots"><button class="nav l" type="button" aria-label="이전 기능">‹</button><button class="nav r" type="button" aria-label="다음 기능">›</button></div>
+        <div class="desc"><h4></h4><p></p><div class="chips"></div></div>
+      </div>
+      <template>
+        <p>처음 들어오면 홈, 지도, 상세 화면마다 주요 기능을 차례로 짚어 주는 가이드 투어가 뜹니다.</p>
+        <p>TourAPI와 KCISA 공연·전시 데이터를 <code>@Scheduled</code>로 주기적으로 수집해 DB에 저장합니다. 호출 횟수 제한이 있어서 요청마다 외부 API를 부르지 않고 저장된 데이터를 조회합니다.</p>
+        <p>카카오맵 위에 행사를 표시하고, Haversine 공식으로 현재 위치와 행사 사이의 거리를 계산해 거리순·관련도순으로 정렬합니다.</p>
+        <p>기상청 단기예보로 날씨 위젯과 2주 날씨를 보여 주고, 비 소식이 있으면 실내 행사를 추천합니다.</p>
+        <p>행사 기간과 예보 기간이 겹치는 날의 강수확률이 60% 이상이면 경고합니다. 처음에는 경고가 한 번도 뜨지 않던 상태였고, 판단 기준을 고친 뒤 기상청 응답과 직접 대조해 검증했습니다.</p>
+      </template>
+    </div>
+    <div class="flow">
+      <div class="flow-h"><h4>요청 흐름</h4><span class="eyebrow">request flow</span></div>
+      <div class="lane">
+        <div class="node"><b>React</b><span>Vite · axios</span></div><i class="wire"></i>
+        <div class="node hl"><b>REST + Bearer</b><span>토큰 인증</span></div><i class="wire" style="--d:.3s"></i>
+        <div class="node hl"><b>Spring Boot</b><span>Controller · Service</span></div><i class="wire" style="--d:.6s"></i>
+        <div class="node"><b>JPA</b><span>BCrypt · 토큰 해시</span></div><i class="wire" style="--d:.9s"></i>
+        <div class="node"><b>MySQL · PostgreSQL</b><span>개발 · 배포</span></div>
+      </div>
+      <div class="ext">
+        <div class="node"><b>TourAPI · KCISA</b><span>행사 수집</span><em>@Scheduled · DB 저장</em></div>
+        <div class="node"><b>기상청 단기예보</b><span>우천 판단</span><em>강수확률 60%</em></div>
+        <div class="node"><b>Kakao Map</b><span>지도 · 위치</span><em>Haversine 거리</em></div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ───── 코드 ───── -->
+<section class="wrap sec" id="code">
+  <div class="wm" aria-hidden="true" style="--wc:rgba(43,209,178,.6)">git <b>log</b></div>
+  <div class="sec-head rv">
+    <div><p class="eyebrow">03 · Code</p><h2>직접 작성한 코드</h2></div>
+    <p>프로젝트에서 실제로 쓰고 있는 코드 일부입니다. 탭을 누르면 바뀌고, 강조된 줄이 핵심입니다.</p>
+  </div>
+  <div class="code-box rv" id="codebox">
+    <div class="code-tabs" role="tablist"></div>
+    <div class="code-body">
+      <div class="code-note"></div>
+      <pre class="code-pre"></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ───── 문제 해결 ───── -->
+<section class="wrap sec" id="incidents">
+  <div class="wm" aria-hidden="true" style="--wc:rgba(251,113,133,.6)"><b>ERROR</b> → FIX</div>
+  <div class="sec-head rv">
+    <div><p class="eyebrow">04 · Troubleshooting</p><h2>문제 해결 기록</h2></div>
+    <div class="filters">
+      <button aria-pressed="true" data-f="all">전체 10</button><button aria-pressed="false" data-f="mgf">MetaGameFinder 4</button><button aria-pressed="false" data-f="fc">FestaCal 6</button>
+    </div>
+  </div>
+  <div class="incs">
+    <article class="inc mgf"><div class="meta"><span>#01</span><span class="sev">MetaGameFinder · 11월</span></div><h4>한국어 설정에서 게임 소개가 영어로 표시됨</h4><dl><div><dt>원인</dt><dd>Groq API 키 만료(401), 대체 번역 API 일일 한도 초과(429). 번역 결과를 메모리에만 저장해 재시작할 때마다 한도가 소진됨</dd></div><div><dt class="fix">해결</dt><dd>번역 결과를 <code>Translation_Cache</code> 테이블에 저장. 키 오류와 일시적 오류를 구분해 재시도하고, 500자 제한에 맞춰 문장 단위로 분할</dd></div></dl></article>
+    <article class="inc fc"><div class="meta"><span>#02</span><span class="sev">FestaCal · 11월</span></div><h4>캘린더 우천 경고가 한 번도 표시되지 않음</h4><dl><div><dt>원인</dt><dd>API가 우천 여부를 항상 false로 반환했고, 판단 기준이 시작일이라 이미 진행 중인 행사는 경고 대상에서 빠짐</dd></div><div><dt class="fix">해결</dt><dd>행사 기간과 예보 기간이 겹치는지로 로직을 바꾸고 테스트 6개 추가. 진행 중인 실외 행사 4건을 기상청 응답과 직접 대조해 검증</dd></div></dl></article>
+    <article class="inc fc"><div class="meta"><span>#03</span><span class="sev">FestaCal · 배포</span></div><h4>배포 환경에서만 기상청 API 403</h4><dl><div><dt>원인</dt><dd>이미 인코딩된 API 키를 <code>RestTemplate</code>이 한 번 더 인코딩</dd></div><div><dt class="fix">해결</dt><dd>완성된 <code>URI</code> 객체를 전달해 재인코딩 방지</dd></div></dl></article>
+    <article class="inc fc"><div class="meta"><span>#04</span><span class="sev">FestaCal · 11월</span></div><h4>한글 사용자 경로에서만 <code>spring-boot:run</code> 실패</h4><dl><div><dt>원인</dt><dd>플러그인은 클래스패스 인자 파일을 UTF-8로 쓰지만 Windows의 Java는 MS949로 읽음. 플러그인 바이트코드를 확인해 원인 확정</dd></div><div><dt class="fix">해결</dt><dd>문제가 수정된 플러그인 버전(3.3.6) 지정</dd></div></dl></article>
+    <article class="inc mgf"><div class="meta"><span>#05</span><span class="sev">MetaGameFinder · 11월</span></div><h4>날짜가 <code>Wed Mar 18 16:19:40 KST 2026</code> 형식으로 출력됨</h4><dl><div><dt>원인</dt><dd>JSTL <code>fmt:formatDate</code>가 로케일을 찾지 못하면 <code>toString()</code> 결과를 그대로 출력</dd></div><div><dt class="fix">해결</dt><dd><code>LocaleFilter</code>에서 요청마다 JSTL 로케일을 현재 언어로 지정</dd></div></dl></article>
+    <article class="inc fc"><div class="meta"><span>#06</span><span class="sev">FestaCal · 배포</span></div><h4>배포 환경에서 설정 저장과 알림 읽음 처리 실패</h4><dl><div><dt>원인</dt><dd>CORS 허용 메서드에 <code>PATCH</code> 누락. 로컬에서는 Vite 프록시를 거쳐 드러나지 않음</dd></div><div><dt class="fix">해결</dt><dd>허용 메서드 추가, 회귀 테스트 작성</dd></div></dl></article>
+    <article class="inc fc"><div class="meta"><span>#07</span><span class="sev">FestaCal · 보안</span></div><h4>권한 검사가 누락된 API</h4><dl><div><dt>원인</dt><dd>관리자 동기화 API에 권한 검사가 없고, 관리자 계정을 만들 수 있는 미사용 API가 노출됨</dd></div><div><dt class="fix">해결</dt><dd>권한 검사 추가, 미사용 API 삭제, 토큰 인증으로 통합</dd></div></dl></article>
+    <article class="inc mgf"><div class="meta"><span>#08</span><span class="sev">MetaGameFinder · 11월</span></div><h4>상세 배너에 로고나 메뉴 화면이 표시됨</h4><dl><div><dt>원인</dt><dd>IGDB 아트워크에 로고 이미지가 많고, 일부 게임은 첫 스크린샷이 메뉴 화면</dd></div><div><dt class="fix">해결</dt><dd>실제 게임 장면을 우선 사용하고, 예외 게임은 <code>hero-image.properties</code>에서 지정</dd></div></dl></article>
+    <article class="inc fc"><div class="meta"><span>#09</span><span class="sev">FestaCal</span></div><h4>다중 선택 필터 추가 후 서버 기동 실패</h4><dl><div><dt>원인</dt><dd>HQL의 <code>is empty</code>를 바인드 파라미터에 사용할 수 없음</dd></div><div><dt class="fix">해결</dt><dd>목록이 비었는지 서비스 계층에서 미리 판단해 boolean으로 전달</dd></div></dl></article>
+    <article class="inc mgf"><div class="meta"><span>#10</span><span class="sev">MetaGameFinder · 1차</span></div><h4>홈 검색 결과가 표시되지 않음</h4><dl><div><dt>원인</dt><dd>IGDB 호출이 실패하면 대체 검색 결과를 처리하지 않음</dd></div><div><dt class="fix">해결</dt><dd>이름 검색 경로와 결과 처리 로직 수정</dd></div></dl></article>
+  </div>
+  <div class="quote">
+    <blockquote class="m rv">처음에는 외부 API가 항상 정상적으로 응답한다고 가정하고 개발했지만, 실제로는 키 만료나 호출 한도 초과가 자주 발생했습니다. 이후로는 외부 API를 연동할 때 실패했을 때의 처리 방식을 먼저 정하고 구현합니다.<cite>MetaGameFinder 회고</cite></blockquote>
+    <blockquote class="f rv">로컬에서는 정상이었지만 배포 환경에서만 발생하는 문제를 여러 번 겪었습니다. 이후로는 기능을 수정한 뒤 실제 데이터로 결과를 다시 확인하고 있습니다.<cite>FestaCal 회고</cite></blockquote>
+  </div>
+</section>
+
+<section class="wrap end" id="contact">
+  <div class="wm" aria-hidden="true" style="--wc:rgba(74,222,128,.6)"><b>200</b> OK</div>
+  <div class="row">
+    <div><p class="eyebrow">Contact</p><h2>연락처</h2></div>
+    <div class="cta"><a class="btn solid" href="tel:01079283200">010-7928-3200</a><a class="btn" href="https://github.com/2022136020/MetaGameFinder" target="_blank" rel="noopener">MetaGameFinder 저장소 ↗</a><a class="btn" href="https://github.com/2022136020/festacal" target="_blank" rel="noopener">FestaCal 저장소 ↗</a><a class="btn" href="#">맨 위로 ↑</a></div>
+  </div>
+  <footer><span>© 2026 주성현</span><span>Java · Spring Boot · Servlet/JSP</span></footer>
+</section>
+</main>
+
+<script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ── 실제 프로젝트 코드 (발췌)
+  var CODE = [
+    { proj: 'mgf', tab: 'NaturalLanguageSearchEngine.java', tag: 'MetaGameFinder · AI 검색',
+      title: 'AI가 실패해도 검색은 유지',
+      note: '<p>자연어 입력을 검색 조건으로 바꾸는 부분입니다. LLM을 쓸 수 있으면 LangChain4j로 해석하고, 키가 없거나 호출이 실패하면 규칙 기반 해석으로 넘어갑니다.</p><ol><li>API 키가 없으면 처음부터 규칙 기반으로 동작</li><li>LLM 파싱 중 예외가 나면 로그를 남기고 규칙 기반으로 전환</li></ol>',
+      file: 'MetaGameFinder/src/main/java/com/metagamefinder/ai/NaturalLanguageSearchEngine.java', hl: [10, 11, 12, 13, 14, 15, 16, 18],
+      src: String.raw`/**
+ * 자연어 입력을 검색 조건으로 변환
+ * AI 사용 가능하면 LangChain4j, 아니면 규칙 기반 폴백
+ */
+public static SearchQuery parseUserInput(String input) {
+    logger.info("AI 분석 시작: " + input);
+    SearchQuery query = new SearchQuery();
+    query.setOriginalInput(input);
+
+    if (chatModel != null) {
+        try {
+            return parseWithLangChain(input, query);
+        } catch (Exception e) {
+            logger.log(Level.WARNING, "LangChain 파싱 실패 - 규칙 기반 폴백: " + e.getMessage());
+            return parseWithRules(input, query);
+        }
+    }
+    return parseWithRules(input, query);
+}` },
+    { proj: 'mgf', tab: 'TranslationService.java', tag: 'MetaGameFinder · 번역 캐시',
+      title: '같은 문장은 다시 번역하지 않는 구조',
+      note: '<p>번역 API 한도가 매일 바닥나던 문제를 고친 코드입니다. 저장된 번역을 먼저 찾고, 없을 때만 외부 API를 호출합니다.</p><ol><li>메모리 캐시</li><li>DB 캐시 (Translation_Cache)</li><li>LLM(Groq) 번역</li><li>MyMemory 번역 (500자 제한 때문에 문장 단위로 분할)</li><li>성공한 결과만 저장, 모두 실패하면 원문</li></ol>',
+      file: 'MetaGameFinder/src/main/java/com/metagamefinder/service/TranslationService.java', hl: [13, 14, 15, 16, 17, 26, 27, 28],
+      src: String.raw`/**
+ * 순서: 메모리 캐시 → DB 캐시 → LLM(Groq) → MyMemory → (모두 실패 시) 원문.
+ * 번역에 성공한 결과만 캐시하므로, 일시적으로 실패해도 다음 요청에서 다시 시도합니다.
+ */
+public static String translate(String text, String targetLang, String cacheKey) {
+    if (text == null || text.trim().isEmpty()) return text;
+    if ("en".equals(targetLang)) return text;
+
+    String key = cacheKey + "_" + targetLang;
+    String cached = cache.get(key);
+    if (cached != null) return cached;
+
+    String stored = loadFromDb(cacheKey, targetLang);
+    if (stored != null) {
+        cache.put(key, stored);
+        return stored;
+    }
+
+    // 1) LLM 번역
+    String result = translateViaLlm(text, targetLang, cacheKey);
+
+    // 2) MyMemory 무료 번역 (문장 단위로 나눠 500자 제한 회피)
+    if (result == null) result = translateViaMyMemory(text, targetLang);
+
+    if (result != null && !result.isEmpty() && !result.equals(text)) {
+        cache.put(key, result);
+        saveToDb(cacheKey, targetLang, result);
+        return result;
+    }
+    return text;
+}` },
+    { proj: 'fc', tab: 'WeatherService.java', tag: 'FestaCal · 우천 경고',
+      title: '진행 중인 행사의 비 예보까지 판단',
+      note: '<p>우천 경고가 한 번도 뜨지 않던 원인을 고친 코드입니다. 시작일 하루만 보던 기준을, 행사 기간과 예보 범위(오늘~모레)가 겹치는 날 전체로 바꿨습니다.</p><ol><li>이미 시작한 행사는 오늘부터 판단</li><li>겹치는 날이 없으면 외부 API를 호출하지 않음</li><li>완성된 <code>URI</code>를 넘겨 API 키 이중 인코딩(403) 방지</li><li>외부 API 실패 시 경고를 잘못 띄우지 않고 false</li></ol>',
+      file: 'backend/src/main/java/com/festacal/service/WeatherService.java', hl: [7, 8, 9, 10, 20, 23, 24],
+      src: String.raw`public boolean isRainExpectedDuring(LocalDate start, LocalDate end, Double lat, Double lon) {
+    if (weatherApiKey == null || weatherApiKey.isBlank() || start == null) {
+        return false; // 키 미설정 — 안전하게 경고 없음 처리
+    }
+    LocalDate today = LocalDate.now();
+    LocalDate last = (end == null || end.isBefore(start)) ? start : end;
+    LocalDate from = start.isBefore(today) ? today : start;
+    LocalDate to = last.isAfter(today.plusDays(2)) ? today.plusDays(2) : last;
+    if (from.isAfter(to)) {
+        return false; // 단기예보 제공 범위(약 3일) 밖 — 판단 불가
+    }
+
+    Set<String> targetDates = new HashSet<>();
+    for (LocalDate d = from; !d.isAfter(to); d = d.plusDays(1)) {
+        targetDates.add(d.format(BASE_DATE_FMT));
+    }
+
+    try {
+        int[] grid = resolveGrid(lat, lon);
+        URI uri = URI.create(buildRequestUrl(grid[0], grid[1]));
+        String xml = restTemplate.getForObject(uri, String.class);
+        return containsHighRainProbability(xml, targetDates);
+    } catch (Exception e) {
+        return false; // 외부 API 실패 시 경고를 잘못 띄우기보다 조용히 무시
+    }
+}` }
+  ];
+
+  // 간단한 Java 문법 색칠
+  var KW = 'public|private|static|final|return|if|else|try|catch|new|for|null|true|false|boolean|int|void';
+  var RE = new RegExp('(/\\*[\\s\\S]*?\\*/|//[^\\n]*)|("(?:\\\\.|[^"\\\\])*")|\\b(' + KW + ')\\b|\\b([A-Z][A-Za-z0-9_]*)\\b|\\b(\\d+)\\b', 'g');
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function paint(src) {
+    var out = '', last = 0, m;
+    RE.lastIndex = 0;
+    while ((m = RE.exec(src))) {
+      out += esc(src.slice(last, m.index));
+      var cls = m[1] ? 'c' : m[2] ? 's' : m[3] ? 'k' : m[4] ? 'ty' : 'n';
+      out += m[0].split('\n').map(function (p) { return '<span class="' + cls + '">' + esc(p) + '</span>'; }).join('\n');
+      last = RE.lastIndex;
+    }
+    return out + esc(src.slice(last));
+  }
+
+  // ── 첫 화면 배경: 위 코드를 흐리게 흘려 보냄
+  ['bg1', 'bg2', 'bg3'].forEach(function (id, i) {
+    var c = CODE[i].src + '\n\n' + CODE[(i + 1) % 3].src + '\n\n' + CODE[(i + 2) % 3].src + '\n\n';
+    document.getElementById(id).innerHTML = paint(c + c);
+  });
+
+  // ── 기술 띠
+  var tech = ['Java 21', 'Spring Boot 3', 'JPA', 'Servlet / JSP', 'MariaDB', 'MySQL', 'PostgreSQL', 'LangChain4j', 'Groq', 'IGDB', 'TourAPI', '기상청', 'Kakao Map', 'JUnit', 'Docker', 'Render'];
+  document.getElementById('mq').innerHTML = tech.concat(tech).map(function (t) { return '<span>' + t + '</span>'; }).join('');
+
+  // ── 구조도: 노드 위치는 그래프 영역 기준 비율
+  var cv = document.getElementById('graph'), cx = cv.getContext('2d'), nowEl = document.getElementById('now');
+  var C = { req: '#60a5fa', ok: '#4ade80', err: '#fb7185', fb: '#c084fc', warn: '#fbbf24', mgf: '#8b6bff', fc: '#2bd1b2' };
+  var N = {
+    br:   { x: .10, y: .50, l: 'Browser', s: '사용자', c: '#e5e7eb', r: 9 },
+    mgf:  { x: .40, y: .30, l: 'MetaGameFinder', s: 'Servlet · Tomcat', c: C.mgf, r: 15 },
+    fc:   { x: .40, y: .70, l: 'FestaCal', s: 'Spring Boot', c: C.fc, r: 15 },
+    mdb:  { x: .25, y: .14, l: 'MariaDB', s: 'Translation_Cache', c: '#9aa1ad', r: 7 },
+    pg:   { x: .25, y: .86, l: 'PostgreSQL', s: 'festival · user', c: '#9aa1ad', r: 7 },
+    rule: { x: .55, y: .50, l: '규칙 기반 해석', s: 'fallback', c: C.fb, r: 6 },
+    igdb: { x: .86, y: .12, l: 'IGDB', s: '게임 데이터', c: '#cbd5e1', r: 7 },
+    groq: { x: .90, y: .27, l: 'Groq LLM', s: 'LangChain4j', c: '#cbd5e1', r: 7 },
+    mym:  { x: .88, y: .40, l: 'MyMemory', s: '번역 API', c: '#cbd5e1', r: 7 },
+    tour: { x: .86, y: .58, l: 'TourAPI · KCISA', s: '@Scheduled', c: '#cbd5e1', r: 7 },
+    kma:  { x: .90, y: .73, l: '기상청', s: '단기예보', c: '#cbd5e1', r: 7 },
+    kakao:{ x: .86, y: .88, l: 'Kakao Map', s: '지도', c: '#cbd5e1', r: 7 }
+  };
+  var E = [['br','mgf'],['br','fc'],['mgf','mdb'],['fc','pg'],['mgf','rule'],['mgf','igdb'],['mgf','groq'],['mgf','mym'],['fc','tour'],['fc','kma'],['br','kakao']];
+  Object.keys(N).forEach(function (k) { N[k].hit = 0; N[k].fail = 0; N[k].hc = '#fff'; });
+  var W = 0, H = 0, DPR = 1, packets = [];
+  function size() { var r = cv.getBoundingClientRect(); DPR = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0); }
+  function P(k) { var n = N[k], m = W < 520 ? 14 : 24; return { x: m + n.x * (W - m * 2), y: 44 + n.y * (H - 92) }; }
+  // 두 노드 사이 곡선(조절점은 가운데에서 살짝 옆으로)
+  function ctrl(a, b) { var A = P(a), B = P(b), mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2, dx = B.x - A.x, dy = B.y - A.y; var k = (a < b ? 1 : -1) * .14; return { A: A, B: B, Q: { x: mx - dy * k, y: my + dx * k } }; }
+  function at(c, t) { var u = 1 - t; return { x: u * u * c.A.x + 2 * u * t * c.Q.x + t * t * c.B.x, y: u * u * c.A.y + 2 * u * t * c.Q.y + t * t * c.B.y }; }
+  function send(a, b, col, fail) {
+    return new Promise(function (res) { packets.push({ a: a, b: b, t: 0, col: col, fail: fail || false, done: res, sp: .9 + Math.random() * .3 }); });
+  }
+  function hit(k, col) { N[k].hit = 1; N[k].hc = col; }
+  function draw(dt) {
+    cx.clearRect(0, 0, W, H);
+    // 연결선
+    E.forEach(function (e) {
+      var c = ctrl(e[0], e[1]); cx.beginPath(); cx.moveTo(c.A.x, c.A.y); cx.quadraticCurveTo(c.Q.x, c.Q.y, c.B.x, c.B.y);
+      cx.strokeStyle = 'rgba(255,255,255,.17)'; cx.lineWidth = 1.4; cx.setLineDash([4, 6]); cx.stroke(); cx.setLineDash([]);
+    });
+    // 요청 점
+    packets = packets.filter(function (p) {
+      p.t += dt * p.sp * .95;
+      var c = p.a < p.b ? ctrl(p.a, p.b) : ctrl(p.b, p.a), rev = p.a > p.b, end = p.fail ? .82 : 1;
+      var tt = Math.min(p.t, end), seg = 14;
+      // 지나간 길을 밝게
+      cx.beginPath();
+      for (var i = 0; i <= seg; i++) { var ti = Math.max(0, tt - .4) + (Math.min(tt, .4) * i / seg); var q = at(c, rev ? 1 - ti : ti); i ? cx.lineTo(q.x, q.y) : cx.moveTo(q.x, q.y); }
+      cx.strokeStyle = p.col; cx.globalAlpha = .8; cx.lineWidth = 3.2; cx.lineCap = 'round'; cx.shadowColor = p.col; cx.shadowBlur = 18; cx.stroke(); cx.globalAlpha = 1;
+      var h = at(c, rev ? 1 - tt : tt);
+      cx.beginPath(); cx.arc(h.x, h.y, 5.5, 0, 7); cx.fillStyle = '#fff'; cx.fill();
+      cx.beginPath(); cx.arc(h.x, h.y, 11, 0, 7); cx.fillStyle = p.col; cx.globalAlpha = .3; cx.fill(); cx.globalAlpha = 1; cx.shadowBlur = 0;
+      if (p.t >= end) {
+        if (p.fail) { N[p.b].fail = 1; N[p.b].ft = p.fail === true ? 'ERROR' : p.fail; burst(h.x, h.y); } else hit(p.b, p.col);
+        p.done(); return false;
+      }
+      return true;
+    });
+    // 노드
+    Object.keys(N).forEach(function (k) {
+      var n = N[k], q = P(k), big = n.r >= 12;
+      n.hit = Math.max(0, n.hit - dt * 1.6); n.fail = Math.max(0, n.fail - dt * .9);
+      if (n.hit > 0) { cx.beginPath(); cx.arc(q.x, q.y, n.r + (1 - n.hit) * 22, 0, 7); cx.strokeStyle = n.hc; cx.globalAlpha = n.hit * .8; cx.lineWidth = 2; cx.stroke(); cx.globalAlpha = 1; }
+      if (big) { var br = .5 + .5 * Math.sin(performance.now() / 700 + (k === 'fc' ? 1.6 : 0)); cx.beginPath(); cx.arc(q.x, q.y, n.r + 12 + br * 8, 0, 7); cx.fillStyle = n.c; cx.globalAlpha = .1 + br * .08; cx.fill(); cx.globalAlpha = 1; }
+      cx.beginPath(); cx.arc(q.x, q.y, n.r, 0, 7);
+      cx.fillStyle = n.fail > 0 ? C.err : '#0d0f15'; cx.fill();
+      cx.lineWidth = big ? 2.4 : 1.6; cx.strokeStyle = n.fail > 0 ? C.err : n.c; cx.shadowColor = n.fail > 0 ? C.err : n.c; cx.shadowBlur = big || n.hit > 0 || n.fail > 0 ? 16 : 0; cx.stroke(); cx.shadowBlur = 0;
+      if (n.fail > 0) { cx.strokeStyle = '#fff'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(q.x - 3.5, q.y - 3.5); cx.lineTo(q.x + 3.5, q.y + 3.5); cx.moveTo(q.x + 3.5, q.y - 3.5); cx.lineTo(q.x - 3.5, q.y + 3.5); cx.stroke(); }
+      if (n.fail > 0 && n.ft) { cx.font = '800 12px "JetBrains Mono", monospace'; cx.textAlign = 'center'; cx.fillStyle = C.err; cx.globalAlpha = Math.min(1, n.fail * 2); cx.fillText(n.ft, q.x, q.y - n.r - 14); cx.globalAlpha = 1; }
+      // 이름
+      var right = n.x > .7, lx = right ? q.x - n.r - 10 : q.x + n.r + 10, small = W < 520;
+      cx.textAlign = right ? 'right' : 'left'; cx.textBaseline = 'middle';
+      cx.font = (big ? '800 ' + (small ? 12.5 : 18) : '700 ' + (small ? 10 : 13)) + 'px "Pretendard Variable", Pretendard, sans-serif';
+      cx.fillStyle = big ? '#fff' : '#d7dbe3'; cx.fillText(n.l, lx, q.y - (small ? 0 : 7));
+      if (!small) { cx.font = '11px "JetBrains Mono", monospace'; cx.fillStyle = '#6f7685'; cx.fillText(n.s, lx, q.y + 9); }
+    });
+    // 실패 파편
+    sparks = sparks.filter(function (sp) { sp.l -= dt * 1.8; if (sp.l <= 0) return false; sp.x += sp.vx * dt; sp.y += sp.vy * dt; cx.globalAlpha = sp.l; cx.fillStyle = C.err; cx.fillRect(sp.x, sp.y, 2.4, 2.4); cx.globalAlpha = 1; return true; });
+  }
+  var sparks = [];
+  function burst(x, y) { for (var i = 0; i < 16; i++) { var a = Math.random() * 7, v = 40 + Math.random() * 90; sparks.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1 }); } }
+  async function chain(steps) { for (var i = 0; i < steps.length; i++) { var s0 = steps[i]; await send(s0[0], s0[1], s0[2], s0[3]); } }
+  function say(t) { nowEl.textContent = t; }
+
+  // ── 서버 로그 한 줄 = 구조도 위의 동작 한 번
+  var L = [
+    [['dim', '$ ./mvnw spring-boot:run']], function () { hit('fc', C.fc); say('FestaCal 서버 기동'); },
+    [['fc', '[festacal]'], ['ok', ' Started FestaCalApplication']], function () { hit('fc', C.ok); },
+    [['fc', '[festacal]'], ['dim', ' @Scheduled TourAPI · KCISA 수집']], function () { say('공공 API 수집 → DB 저장'); chain([['fc', 'tour', C.req], ['tour', 'fc', C.ok], ['fc', 'pg', C.ok]]); },
+    [['fc', '[festacal]'], ['m', ' GET '], ['', '/api/festivals?region=서울'], ['ok', ' 200']], function () { say('행사 조회: 저장된 데이터에서'); chain([['br', 'fc', C.req], ['fc', 'pg', C.req], ['pg', 'fc', C.ok], ['fc', 'br', C.ok]]); },
+    [['fc', '[festacal]'], ['m', ' GET '], ['', '/api/weather'], ['dim', ' 기상청 단기예보']], function () { say('기상청 예보 조회'); chain([['fc', 'kma', C.req], ['kma', 'fc', C.ok]]); },
+    [['fc', '[festacal]'], ['warn', ' WARN'], ['', ' 행사 기간·예보 겹침, 강수확률 60% → 우천 경고']], function () { say('담아 둔 행사에 우천 경고'); send('fc', 'br', C.warn); },
+    [['fb', '[mgf]'], ['m', ' GET '], ['', '/search?q="친구와 함께 할 협동 게임"']], function () { say('자연어 검색 → LLM 해석 요청'); chain([['br', 'mgf', C.req], ['mgf', 'groq', C.req, 'PARSE FAIL']]); },
+    [['fb', '[mgf]'], ['err', ' WARN'], ['', ' LangChain 파싱 실패'], ['fb', ' → 규칙 기반 폴백']], function () { say('LLM 실패 → 규칙 기반 해석으로 전환'); chain([['mgf', 'rule', C.fb], ['rule', 'mgf', C.fb]]); },
+    [['fb', '[mgf]'], ['ok', ' 200'], ['dim', ' IGDB 조회 · 조건 태그 표시']], function () { say('검색은 그대로 완료'); chain([['mgf', 'igdb', C.req], ['igdb', 'mgf', C.ok], ['mgf', 'br', C.ok]]); },
+    [['fb', '[mgf]'], ['err', ' 429'], ['', ' MyMemory 일일 한도'], ['fb', ' → 저장된 번역 사용']], function () { say('번역 API 한도 초과 → DB에 저장된 번역'); chain([['mgf', 'mym', C.req, '429'], ['mgf', 'mdb', C.fb], ['mdb', 'mgf', C.ok]]); },
+    [['fc', '[festacal]'], ['dim', ' 지도 · Kakao Map 로드']], function () { say('지도 로드'); chain([['br', 'kakao', C.req], ['kakao', 'br', C.ok]]); },
+    [['fc', '[festacal]'], ['m', ' POST'], ['', ' /api/auth/login'], ['ok', ' 200'], ['dim', ' Bearer 토큰']], function () { say('로그인: 토큰 해시 저장'); chain([['br', 'fc', C.req], ['fc', 'pg', C.req], ['pg', 'fc', C.ok], ['fc', 'br', C.ok]]); },
+    [['fc', '[festacal]'], ['dim', ' JUnit '], ['ok', '78 tests passed']], function () { hit('fc', C.ok); hit('mgf', C.ok); say('테스트 78개 통과'); }
+  ];
+  var log = document.getElementById('log'), li = 0;
+  function ts() { var d = new Date(); return [d.getHours(), d.getMinutes(), d.getSeconds()].map(function (n) { return ('0' + n).slice(-2); }).join(':'); }
+  function line(fx) {
+    var i = (li++ % (L.length / 2)) * 2, parts = L[i], h = '<span class="t">' + ts() + '</span>  ';
+    parts.forEach(function (p) { h += '<span class="' + p[0] + '">' + p[1] + '</span>'; });
+    var el = document.createElement('div'); el.innerHTML = h; log.appendChild(el);
+    while (log.children.length > 10) log.removeChild(log.firstChild);
+    if (fx && W) L[i + 1]();
+  }
+  size(); addEventListener('resize', size); if (window.ResizeObserver) new ResizeObserver(size).observe(cv);
+  if (reduce) { for (var k = 0; k < 8; k++) line(false); draw(0); }
+  else {
+    for (var k = 0; k < 2; k++) line(false);
+    var last = performance.now();
+    (function loop(t) { var dt = Math.min(.05, (t - last) / 1000); last = t; if (!document.hidden) draw(dt); requestAnimationFrame(loop); })(last);
+    setTimeout(function () { line(true); setInterval(function () { if (!document.hidden) line(true); }, 2300); }, 900);
+  }
+
+  // ── 나타나기 + 숫자
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in'); io.unobserve(e.target);
+      var b = e.target.querySelector('b[data-n]');
+      if (b && !reduce) { var n = +b.dataset.n, t0 = performance.now(); (function f(t) { var p = Math.min(1, (t - t0) / 1100); b.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); })(t0); }
+    });
+  }, { threshold: .12 });
+  document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
+
+  // ── 기능 보기 (누를 때만 바뀜)
+  document.querySelectorAll('.feat').forEach(function (ft) {
+    var btns = ft.querySelectorAll('.feat-list button'), shots = ft.querySelector('.shots'), descs = ft.querySelector('template').content.querySelectorAll('p');
+    var h4 = ft.querySelector('.desc h4'), p = ft.querySelector('.desc p'), chips = ft.querySelector('.chips'), cnt = ft.querySelector('.cnt'), cur = 0;
+    ft.querySelector('.url').textContent = ft.dataset.url;
+    btns.forEach(function (b) { var im = new Image(); im.src = b.dataset.img; im.alt = b.querySelector('b').textContent; shots.appendChild(im); });
+    var imgs = shots.querySelectorAll('img');
+    function show(i) {
+      cur = (i + btns.length) % btns.length;
+      btns.forEach(function (b, j) { b.setAttribute('aria-selected', cur === j); });
+      imgs.forEach(function (m, j) { m.classList.toggle('on', cur === j); });
+      h4.textContent = btns[cur].querySelector('b').textContent;
+      p.innerHTML = descs[cur].innerHTML;
+      chips.innerHTML = btns[cur].dataset.chips.split(',').map(function (c) { return '<span>' + c + '</span>'; }).join('');
+      cnt.textContent = (cur + 1) + ' / ' + btns.length;
+    }
+    btns.forEach(function (b, i) { b.onclick = function () { show(i); }; });
+    shots.querySelector('.nav.l').onclick = function () { show(cur - 1); };
+    shots.querySelector('.nav.r').onclick = function () { show(cur + 1); };
+    show(0);
+  });
+
+  // ── 코드 탭
+  var box = document.getElementById('codebox'), tabs = box.querySelector('.code-tabs'), note = box.querySelector('.code-note'), pre = box.querySelector('.code-pre');
+  function showCode(i) {
+    var c = CODE[i];
+    box.style.setProperty('--ac', c.proj === 'fc' ? 'var(--fc)' : 'var(--mgf)');
+    tabs.querySelectorAll('button').forEach(function (b, j) { b.setAttribute('aria-selected', i === j); });
+    note.innerHTML = '<span class="tag">' + c.tag + '</span><h4>' + c.title + '</h4>' + c.note + '<div class="file">' + c.file + '</div>';
+    pre.innerHTML = paint(c.src).split('\n').map(function (ln, j) { return '<span class="ln' + (c.hl.indexOf(j + 1) > -1 ? ' hl' : '') + '"><i>' + (j + 1) + '</i>' + (ln || ' ') + '</span>'; }).join('');
+    pre.scrollTop = 0;
+  }
+  CODE.forEach(function (c, i) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = c.tab; b.onclick = function () { showCode(i); }; tabs.appendChild(b); });
+  showCode(0);
+
+  // ── 워터마크가 스크롤에 따라 살짝 옆으로 흐름 + 왼쪽 레일 표시
+  var wms = document.querySelectorAll('.wm'), rail = document.querySelector('.rail'), links = rail.querySelectorAll('a'), heroEl = document.querySelector('.hero');
+  var secs = [].map.call(links, function (a) { return document.querySelector(a.getAttribute('href')); });
+  function onScroll() {
+    var vh = innerHeight;
+    if (!reduce) wms.forEach(function (w) { var r = w.parentNode.getBoundingClientRect(); w.style.setProperty('--wx', ((r.top - vh * .3) * -.06).toFixed(1) + 'px'); });
+    rail.classList.toggle('show', heroEl.getBoundingClientRect().bottom < vh * .5);
+    var cur = 0; secs.forEach(function (sc, i) { if (sc.getBoundingClientRect().top < vh * .45) cur = i; });
+    links.forEach(function (a, i) { a.classList.toggle('on', i === cur); a.classList.toggle('past', i < cur); });
+    var first = secs[0].getBoundingClientRect().top + scrollY, last = secs[secs.length - 1].getBoundingClientRect().top + scrollY;
+    rail.style.setProperty('--rp', Math.max(0, Math.min(1, (scrollY + vh * .45 - first) / (last - first || 1))).toFixed(3));
+  }
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
+
+  // ── 문제 해결 필터
+  var fb = document.querySelectorAll('.filters button');
+  fb.forEach(function (b) {
+    b.onclick = function () {
+      fb.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      document.querySelectorAll('.inc').forEach(function (c) { c.hidden = b.dataset.f !== 'all' && !c.classList.contains(b.dataset.f); });
+    };
+  });
+})();
+</script>
 </body>
 </html>
