@@ -129,6 +129,14 @@
     setInterval(tick, 2600);
   }
 
+  // 이전 버튼: 사이트 안에서 들어왔으면 그 위치로, 아니면 메인의 프로젝트 섹션으로
+  var back = document.getElementById('back');
+  if (back) back.onclick = function (e) {
+    var same = false;
+    try { same = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (err) {}
+    if (same && history.length > 1) { e.preventDefault(); history.back(); }
+  };
+
   // 현재 페이지 메뉴 표시
   var cur = document.body.getAttribute('data-v');
   document.querySelectorAll('.views a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-v') === cur); });
