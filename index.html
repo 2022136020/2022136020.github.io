@@ -229,21 +229,21 @@ button { font: inherit; color: inherit; }
 .filters { display: flex; gap: 6px; flex-wrap: wrap; }
 .filters button { font: 600 13px var(--mono); color: var(--ink-2); background: none; border: 1px solid var(--line-2); padding: 8px 14px; border-radius: 999px; cursor: pointer; }
 .filters button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.incs { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
+.incs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 14px; }
 .inc { --ac: var(--mgf); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; background: var(--bg-2); position: relative; overflow: hidden; transition: border-color .2s, transform .2s; }
 .inc:hover { border-color: var(--line-2); transform: translateY(-2px); }
 .inc.fc { --ac: var(--fc); }
 .inc::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--ac); }
 .inc[hidden] { display: none; }
-.inc .meta { display: flex; justify-content: space-between; gap: 10px; font: 11px var(--mono); letter-spacing: .06em; color: var(--ink-3); }
-.inc .meta .sev { color: var(--ac); }
-.inc h4 { margin: 10px 0 14px; font-size: 17.5px; line-height: 1.4; letter-spacing: -.02em; }
-.inc dl { margin: 0; display: grid; gap: 10px; }
-.inc dt { font: 10.5px var(--mono); letter-spacing: .14em; color: var(--err); }
+.inc .meta { display: flex; justify-content: space-between; gap: 10px; font: 12.5px var(--mono); letter-spacing: .04em; color: #8f96a5; }
+.inc .meta .sev { color: var(--ac); font-weight: 600; }
+.inc h4 { margin: 12px 0 16px; font-size: 20px; line-height: 1.45; letter-spacing: -.02em; color: #fff; }
+.inc dl { margin: 0; display: grid; gap: 14px; }
+.inc dt { font: 700 12.5px var(--mono); letter-spacing: .12em; color: var(--err); }
 .inc dt.fix { color: var(--ok); }
-.inc dd { margin: 2px 0 0; color: var(--ink-2); font-size: 14.5px; }
+.inc dd { margin: 4px 0 0; color: #d4d8e1; font-size: 16.5px; line-height: 1.7; }
 .quote { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.quote blockquote { margin: 0; padding: 24px 26px; border-radius: 16px; border: 1px solid var(--line); color: var(--ink-2); font-size: 16px; }
+.quote blockquote { margin: 0; padding: 24px 26px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg-2); color: #d4d8e1; font-size: 17px; line-height: 1.7; }
 .quote cite { display: block; margin-top: 12px; font: normal 12px var(--mono); }
 .quote .m cite { color: var(--mgf); } .quote .f cite { color: var(--fc); }
 @media (max-width: 860px) { .quote { grid-template-columns: 1fr; } }
@@ -288,18 +288,20 @@ body::after { content: ""; position: fixed; inset: -20%; z-index: -1; pointer-ev
 @keyframes glow { 0% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(4%, 6%) rotate(8deg); } 100% { transform: translate(-5%, 2%) rotate(-6deg); } }
 
 main { overflow-x: clip; }
+/* 첫 화면(구조도) 아래부터는 배경 격자·빛을 어둡게 덮어 글이 잘 읽히게. 화면 폭 전체로 깔기 위해 box-shadow + clip-path 사용 */
+.hero ~ * { background: rgba(7,8,12,.8); box-shadow: 0 0 0 100vmax rgba(7,8,12,.8); clip-path: inset(0 -100vmax); }
 /* 섹션 워터마크: 외곽선만 있는 큰 명령어 */
 .sec, .end { position: relative; }
 .sec > :not(.wm), .end > :not(.wm) { position: relative; z-index: 1; }
 .wm { position: absolute; z-index: 0; top: clamp(0px, 2.5vw, 30px); right: -3vw; pointer-events: none; user-select: none; white-space: nowrap;
-  font: 800 clamp(64px, 12.5vw, 190px)/1 var(--mono); letter-spacing: -.06em; color: rgba(255,255,255,.025); -webkit-text-stroke: 1.5px rgba(255,255,255,.16);
+  font: 800 clamp(64px, 12.5vw, 190px)/1 var(--mono); letter-spacing: -.06em; color: rgba(255,255,255,.015); -webkit-text-stroke: 1.5px rgba(255,255,255,.08);
   transform: translateX(var(--wx, 0)); will-change: transform; }
 .wm b { -webkit-text-stroke: 1.5px var(--wc, rgba(139,107,255,.5)); color: color-mix(in srgb, var(--wc, rgba(139,107,255,.6)) 12%, transparent); font-weight: 800; }
 .end .wm { top: 10px; right: auto; left: -2vw; }
 
 /* 프로젝트 카드 뒤에 실제 화면을 흐리게 */
 .proj { position: relative; overflow: hidden; isolation: isolate; }
-.proj::before { content: ""; position: absolute; z-index: -1; right: -6%; top: -8%; width: 70%; height: 70%; background: var(--shot) center top / cover no-repeat; opacity: .3; filter: blur(1px) saturate(1.2);
+.proj::before { content: ""; position: absolute; z-index: -1; right: -6%; top: -8%; width: 70%; height: 70%; background: var(--shot) center top / cover no-repeat; opacity: .14; filter: blur(1px) saturate(1.2);
   mask-image: radial-gradient(ellipse 70% 70% at 70% 30%, #000 20%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse 70% 70% at 70% 30%, #000 20%, transparent 75%); transform: rotate(-4deg); }
 
 /* 왼쪽 레일: 커밋 그래프 모양의 진행 표시 */
