@@ -232,6 +232,17 @@ button { font: inherit; color: inherit; }
 .incs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 14px; }
 .inc { --ac: var(--mgf); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; background: var(--bg-2); position: relative; overflow: hidden; transition: border-color .2s, transform .2s; }
 .inc:hover { border-color: var(--line-2); transform: translateY(-2px); }
+/* 프로젝트별로 나눠 보여 줌: 전체일 때는 두 열(MetaGameFinder | FestaCal), 하나만 고르면 그 프로젝트만 두 열 그리드 */
+.inc-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+.inc-col { --ac: var(--mgf); }
+.inc-col.fc { --ac: var(--fc); }
+.inc-col[hidden] { display: none; }
+.inc-col h3 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 14px; padding-bottom: 12px; border-bottom: 1px solid color-mix(in srgb, var(--ac) 45%, transparent); font-size: 20px; letter-spacing: -.01em; }
+.inc-col h3 small { font: 600 12.5px var(--mono); color: var(--ac); }
+.inc-col .list { display: grid; gap: 12px; }
+.inc-cols.one { grid-template-columns: 1fr; }
+.inc-cols.one .list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 14px; }
+@media (max-width: 900px) { .inc-cols { grid-template-columns: 1fr; } }
 .inc.fc { --ac: var(--fc); }
 .inc::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--ac); }
 .inc[hidden] { display: none; }
@@ -870,11 +881,25 @@ public static String translate(String text, String targetLang, String cacheKey) 
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
 
   // ── 문제 해결 필터
+  // 카드를 프로젝트별 열로 다시 묶음 (HTML은 그대로 두고 화면에서만 정리)
+  var incBox = document.querySelector('.incs'), cols = document.createElement('div');
+  cols.className = 'inc-cols';
+  [['mgf', 'MetaGameFinder'], ['fc', 'FestaCal']].forEach(function (p) {
+    var cards = incBox.querySelectorAll('.inc.' + p[0]);
+    var col = document.createElement('div'); col.className = 'inc-col ' + p[0]; col.dataset.p = p[0];
+    col.innerHTML = '<h3>' + p[1] + '<small>' + cards.length + '건</small></h3><div class="list"></div>';
+    var list = col.querySelector('.list');
+    cards.forEach(function (c) { list.appendChild(c); });
+    cols.appendChild(col);
+  });
+  incBox.replaceWith(cols);
   var fb = document.querySelectorAll('.filters button');
   fb.forEach(function (b) {
     b.onclick = function () {
+      var f = b.dataset.f;
       fb.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-      document.querySelectorAll('.inc').forEach(function (c) { c.hidden = b.dataset.f !== 'all' && !c.classList.contains(b.dataset.f); });
+      cols.classList.toggle('one', f !== 'all');
+      cols.querySelectorAll('.inc-col').forEach(function (c) { c.hidden = f !== 'all' && c.dataset.p !== f; });
     };
   });
 })();
